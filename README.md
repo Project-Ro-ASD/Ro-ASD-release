@@ -40,14 +40,14 @@ politikası veya `system-release` provides/obsoletes değiştirilmez.
 - `ro-asd-stable`: kapalı, isteğe bağlı açılan imzalı R2 stable kanalı
   (`https://packages.ro-asd.org/channels/fedora/44/stable/$basearch.txt` mirrorlist)
 
-Paket `noarch`’tır. Beta kanalı mimariye göre `$basearch` ile seçilir. R2’de
-henüz aarch64 deposu olmadığından `aarch64.txt` kanalı eski aarch64 beta
-adresini gösterir. `0.1.2` yalnız x86_64 olarak yayımlanmıştı; `0.1.3` her iki
-mimaride normal güncellemeyle onun yerini alır. Repo dosyasını elle değiştirmiş
-istemcilerde dosya korunur, yeni ayar `.rpmnew` olarak bırakılır.
+Paket `noarch`’tır. Kanallar mimariye göre `$basearch` ile seçilir; x86_64 ve
+aarch64 kanallarının ikisi de R2 snapshot'larını gösterir. Repo dosyasını elle
+değiştirmiş istemcilerde dosya korunur, yeni ayar `.rpmnew` olarak bırakılır.
+Böyle bir istemcide `ro-asd-beta-legacy` elle açıldıysa, `repo.ro-asd.org`
+kapandığında DNF hata verir; `.rpmnew` dosyasını yerine koymak yeterlidir.
 
-İlk sürümde beta kanalının açık olmasının nedeni, public Ro-Repo V2 ağacında
-henüz stable kanalının bulunmamasıdır. Tüm tanımlar hem RPM hem repository
+Beta kanalı varsayılan açıktır; stable isteğe bağlı açılır.
+Tüm tanımlar hem RPM hem repository
 metadata signature doğrulamasını zorunlu tutar ve `ro-asd-keyring >= 0.1.0`
 bağımlılığı ile trust material'i paket üzerinden alır.
 
