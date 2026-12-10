@@ -1,9 +1,8 @@
 schema_version: 1
 component: ro-asd-repos
-component_version: 0.1.5
+component_version: 0.1.6
 component_release: 1
 fedora_release: 44
-public_baseurl: https://repo.ro-asd.org/rpm/fedora/44
 default_channel: beta
 architecture: noarch
 beta_mirrorlist: https://packages.ro-asd.org/channels/fedora/44/beta/$basearch.txt

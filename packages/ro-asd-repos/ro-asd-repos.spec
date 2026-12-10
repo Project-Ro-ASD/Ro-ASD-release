@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           ro-asd-repos
-Version:        0.1.5
+Version:        0.1.6
 Release:        1%{?dist}
 Summary:        Ro-ASD DNF repository definitions
 
@@ -15,8 +15,9 @@ Requires:       ro-asd-keyring >= 0.1.0
 %description
 DNF repository definitions for Ro-ASD Fedora 44. The active beta repository
 uses a per-architecture R2 channel and keeps signed RPM and metadata
-verification enabled. The legacy beta remains available as an explicit
-recovery repository.
+verification enabled. The dev, beta and stable channels are all served from
+R2; the retired repo.ro-asd.org legacy and source repositories are no longer
+defined.
 
 %prep
 %autosetup
@@ -33,6 +34,8 @@ install -Dpm 0644 ro-asd.repo \
 %config(noreplace) %{_sysconfdir}/yum.repos.d/ro-asd.repo
 
 %changelog
+* Thu Dec 10 2026 Project Ro-ASD <dev@ro-asd.invalid> - 0.1.6-1
+- Remove the retired repo.ro-asd.org legacy beta and source repositories
 * Sat Nov 21 2026 Project Ro-ASD <dev@ro-asd.invalid> - 0.1.5-1
 - Add the opt-in dev channel the release team tests before beta
 * Fri Nov 20 2026 Project Ro-ASD <dev@ro-asd.invalid> - 0.1.4-1

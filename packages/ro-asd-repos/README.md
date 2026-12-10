@@ -5,7 +5,7 @@ GPG anahtarını kuracak ayrı `noarch` paket olacaktır. Kanal adları, repo ki
 base URL yapısı, anahtar dosya adları ve snapshot biçimi Ro-Repo V2 yayın
 sözleşmesinde kesinleşmeden spec eklenmeyecektir.
 
-## Kanallar (0.1.5)
+## Kanallar (0.1.6)
 
 | Repo | Varsayılan | Kimler için |
 |---|---|---|
@@ -21,3 +21,7 @@ sudo dnf upgrade --refresh
 ```
 
 Kapatmak için `ro-asd-dev.enabled=0`. Aynı paketin dev ve beta'da farklı sürümü varsa DNF yeni olanı seçer.
+
+0.1.6 ile eski `repo.ro-asd.org` girdileri (`ro-asd-beta-legacy`,
+`ro-asd-beta-source`, `ro-asd-stable-source`) kaldırıldı; yalnız yukarıdaki üç
+R2 kanalı tanımlıdır. Kaynak (SRPM) deposu R2'de indekslenmez.
