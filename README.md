@@ -34,13 +34,11 @@ politikası veya `system-release` provides/obsoletes değiştirilmez.
 
 `ro-asd-repos` şu DNF kanallarını tanımlar:
 
+- `ro-asd-dev`: kapalı, Release Engineering ekibinin test kanalı
 - `ro-asd-beta`: varsayılan açık, imzalı R2 kanalı
   (`https://packages.ro-asd.org/channels/fedora/44/beta/$basearch.txt` mirrorlist)
-- `ro-asd-beta-legacy`: kapalı, eski `repo.ro-asd.org` beta’sı; yalnız kurtarma için elle açılır
-- `ro-asd-beta-source`: kapalı
 - `ro-asd-stable`: kapalı, isteğe bağlı açılan imzalı R2 stable kanalı
   (`https://packages.ro-asd.org/channels/fedora/44/stable/$basearch.txt` mirrorlist)
-- `ro-asd-stable-source`: kapalı
 
 Paket `noarch`’tır. Beta kanalı mimariye göre `$basearch` ile seçilir. R2’de
 henüz aarch64 deposu olmadığından `aarch64.txt` kanalı eski aarch64 beta
