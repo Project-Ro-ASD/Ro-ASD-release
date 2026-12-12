@@ -47,5 +47,15 @@
     "/etc/xdg/ksplashrc",
     "/etc/xdg/kscreenlockerrc",
     "/etc/xdg/kwinrc"
+  ],
+  "owned_defaults": [
+    {
+      "path": "/etc/xdg/ksmserverrc",
+      "group": "General",
+      "key": "confirmLogout",
+      "value": "false",
+      "decided": "2026-12-12",
+      "reason": "Kapatma/yeniden başlatma onay ekranı gösterilmez"
+    }
   ]
 }
