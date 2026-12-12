@@ -13,7 +13,7 @@ Depoda bağımsız kaynak RPM aileleri planlanır:
 | `ro-asd-keyring` | Ro-ASD public trust anahtarları | İlk çalışan RPM iskeleti |
 | `ro-asd-repos` | İstemci repo dosyaları | İlk çalışan RPM iskeleti |
 | `ro-asd-branding` | Logo, ad ve dağıtım kimliği varlıkları | Branding contract v1 + ilk RPM iskeleti |
-| `ro-asd-defaults` | Paketlenmiş masaüstü ve sistem varsayılanları | Ownership contract v1 + ilk RPM iskeleti |
+| `ro-asd-defaults` | Paketlenmiş masaüstü ve sistem varsayılanları | Ownership contract v1; 0.2.0 ilk varsayılan (`ksmserverrc`) |
 | `ro-asd-kernel-policy` | Kararlı/deneysel/fallback çekirdek yaşam döngüsü politikası | Policy contract v1 + güvenli foundation RPM |
 | `ro-asd-desktop-standard` | Standart profil meta-paketi | Profile contract v1 + foundation meta-package |
 

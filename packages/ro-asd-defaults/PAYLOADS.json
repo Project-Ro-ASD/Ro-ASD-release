@@ -5,6 +5,11 @@
     {
       "path": "/usr/share/ro-asd/defaults/defaults-policy-v1.json",
       "class": "policy-metadata"
+    },
+    {
+      "path": "/etc/xdg/ksmserverrc",
+      "class": "xdg-default",
+      "source": "xdg/ksmserverrc"
     }
   ]
 }

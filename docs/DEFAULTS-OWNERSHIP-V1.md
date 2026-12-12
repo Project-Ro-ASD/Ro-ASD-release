@@ -66,3 +66,15 @@ support it.
 `ro-asd-defaults 0.1.0` ships only the machine-readable ownership contract.
 It intentionally changes no desktop behavior. Later releases may add concrete
 defaults one domain at a time after ownership and upgrade behavior are tested.
+
+## Owned defaults
+
+| Version | File | Setting | Decision |
+| --- | --- | --- | --- |
+| 0.2.0 | `/etc/xdg/ksmserverrc` | `[General] confirmLogout=false` | 2026-12-12: no logout/shutdown confirmation screen |
+
+Session behavior (confirmation, session restore) belongs to `ro-asd-defaults`;
+the look of the logout screen stays with `ro-theme` (Ro-Theme-Docs
+`tema/13-logout-screen.md`). Fedora's `kde-settings` keeps its own
+`ksmserverrc` in `/usr/share/kde-settings/kde-profile/default/xdg/`, which
+`/etc/xdg` overrides key by key; that file is not replaced.

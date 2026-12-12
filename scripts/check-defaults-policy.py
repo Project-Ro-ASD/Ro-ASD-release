@@ -78,6 +78,20 @@ def main() -> int:
             seen.add(path)
             if path in forbidden_exact or path in delegated or path.startswith(forbidden_prefixes):
                 raise ValueError(f"forbidden or delegated payload path: {path}")
+            if item.get("class") == "xdg-default":
+                # Sistem geneli KConfig varsayılanı: /etc/xdg altında, kaynağı pakette,
+                # [$i] (değiştirilemez) işareti yok, spec'te %config(noreplace).
+                if not path.startswith("/etc/xdg/"):
+                    raise ValueError(f"xdg default must live under /etc/xdg: {path}")
+                source = PKG / item["source"]
+                if "[$i]" in source.read_text(encoding="utf-8"):
+                    raise ValueError(f"immutable KConfig marker in {item['source']}")
+                spec_path = "%{_sysconfdir}" + path[len("/etc"):]
+                if f"%config(noreplace) {spec_path}" not in spec:
+                    raise ValueError(f"spec must package {path} as %config(noreplace)")
+                owned = {entry["path"] for entry in policy.get("owned_defaults", [])}
+                if path not in owned:
+                    raise ValueError(f"xdg default missing from owned_defaults: {path}")
     except (OSError, KeyError, ValueError, json.JSONDecodeError) as error:
         print(f"HATA: {error}", file=sys.stderr)
         return 1
