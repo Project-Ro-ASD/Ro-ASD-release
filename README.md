@@ -36,9 +36,9 @@ politikası veya `system-release` provides/obsoletes değiştirilmez.
 
 - `ro-asd-dev`: kapalı, Release Engineering ekibinin test kanalı
 - `ro-asd-beta`: varsayılan açık, imzalı R2 kanalı
-  (`https://packages.ro-asd.org/channels/fedora/44/beta/$basearch.txt` mirrorlist)
+  (`https://packages.ro-asd.org/channels/fedora/$releasever/beta/$basearch.txt` mirrorlist)
 - `ro-asd-stable`: kapalı, isteğe bağlı açılan imzalı R2 stable kanalı
-  (`https://packages.ro-asd.org/channels/fedora/44/stable/$basearch.txt` mirrorlist)
+  (`https://packages.ro-asd.org/channels/fedora/$releasever/stable/$basearch.txt` mirrorlist)
 
 Paket `noarch`’tır. Kanallar mimariye göre `$basearch` ile seçilir; x86_64 ve
 aarch64 kanallarının ikisi de R2 snapshot'larını gösterir. Repo dosyasını elle
