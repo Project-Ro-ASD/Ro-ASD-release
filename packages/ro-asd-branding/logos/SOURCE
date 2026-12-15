@@ -1,0 +1,7 @@
+# Ro-ASD logo kaynakları: Ro-Theme deposu, assets/brand/ (PR #82).
+# Commit: 6de785e5cd86e7c43a96e4499f337cf783cc29be
+# Değişiklik önce Ro-Theme'de yapılır, sonra buraya kopyalanır ve bu liste güncellenir.
+e3ab34353038d235561cd505671c92808f66983e5687664bdc6e769109720e5b  ro-asd-logo-dark.svg
+381c8e6fa22f560138ae5e0b1baffdc414768c4ba73ee2b903e973e2d1d95a83  ro-asd-logo-light.svg
+c81826d3fa56383191411c6262db4d5ccf5106ff62b4b154d57217f7f23d169c  ro-asd-mark.svg
+eee1fb207094d1721721d541bcb4b523289b2d8254e4851a5310e9a8431c4d22  ro-asd-mark-white.svg

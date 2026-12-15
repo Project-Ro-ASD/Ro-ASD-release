@@ -1,10 +1,224 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "component": "ro-asd-branding",
+  "icon_sizes": [
+    16,
+    22,
+    24,
+    32,
+    36,
+    48,
+    64,
+    96,
+    128,
+    256
+  ],
   "payloads": [
     {
-      "path": "/usr/share/ro-asd/branding/branding-contract-v1.json",
+      "path": "/usr/share/ro-asd/branding/branding-contract-v2.json",
       "class": "branding-metadata"
+    },
+    {
+      "path": "/usr/share/ro-asd/branding/logos/ro-asd-mark.svg",
+      "class": "logo-source",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/ro-asd/branding/logos/ro-asd-mark-white.svg",
+      "class": "logo-source",
+      "source": "logos/ro-asd-mark-white.svg"
+    },
+    {
+      "path": "/usr/share/ro-asd/branding/logos/ro-asd-logo-light.svg",
+      "class": "logo-source",
+      "source": "logos/ro-asd-logo-light.svg"
+    },
+    {
+      "path": "/usr/share/ro-asd/branding/logos/ro-asd-logo-dark.svg",
+      "class": "logo-source",
+      "source": "logos/ro-asd-logo-dark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/16x16/apps/ro-asd-logo.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/22x22/apps/ro-asd-logo.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/24x24/apps/ro-asd-logo.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/32x32/apps/ro-asd-logo.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/36x36/apps/ro-asd-logo.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/48x48/apps/ro-asd-logo.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/64x64/apps/ro-asd-logo.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/96x96/apps/ro-asd-logo.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/128x128/apps/ro-asd-logo.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/256x256/apps/ro-asd-logo.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/scalable/apps/ro-asd-logo.svg",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/16x16/apps/fedora-logo-icon.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/22x22/apps/fedora-logo-icon.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/24x24/apps/fedora-logo-icon.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/32x32/apps/fedora-logo-icon.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/36x36/apps/fedora-logo-icon.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/48x48/apps/fedora-logo-icon.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/64x64/apps/fedora-logo-icon.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/96x96/apps/fedora-logo-icon.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/128x128/apps/fedora-logo-icon.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/256x256/apps/fedora-logo-icon.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/scalable/apps/fedora-logo-icon.svg",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/16x16/places/start-here.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/22x22/places/start-here.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/24x24/places/start-here.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/32x32/places/start-here.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/36x36/places/start-here.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/48x48/places/start-here.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/64x64/places/start-here.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/96x96/places/start-here.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/128x128/places/start-here.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/256x256/places/start-here.png",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/scalable/apps/start-here.svg",
+      "class": "icon",
+      "source": "logos/ro-asd-mark.svg"
+    },
+    {
+      "path": "/usr/share/icons/hicolor/scalable/places/start-here.svg",
+      "class": "icon-symlink",
+      "target": "../apps/start-here.svg"
+    },
+    {
+      "path": "/usr/share/pixmaps/system-logo-white.png",
+      "class": "system-logo",
+      "source": "logos/ro-asd-logo-dark.svg",
+      "size": "256x256"
+    },
+    {
+      "path": "/usr/share/plymouth/themes/spinner/watermark.png",
+      "class": "system-logo",
+      "source": "logos/ro-asd-logo-dark.svg",
+      "size": "128x128"
     }
   ]
 }
