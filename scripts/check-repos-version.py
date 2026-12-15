@@ -11,9 +11,9 @@ VERSION = ROOT / "packages/ro-asd-repos/VERSION.yaml"
 SPEC = ROOT / "packages/ro-asd-repos/ro-asd-repos.spec"
 REPO = ROOT / "packages/ro-asd-repos/ro-asd.repo"
 
-BETA_MIRRORLIST = "https://packages.ro-asd.org/channels/fedora/44/beta/$basearch.txt"
-STABLE_MIRRORLIST = "https://packages.ro-asd.org/channels/fedora/44/stable/$basearch.txt"
-DEV_MIRRORLIST = "https://packages.ro-asd.org/channels/fedora/44/dev/$basearch.txt"
+BETA_MIRRORLIST = "https://packages.ro-asd.org/channels/fedora/$releasever/beta/$basearch.txt"
+STABLE_MIRRORLIST = "https://packages.ro-asd.org/channels/fedora/$releasever/stable/$basearch.txt"
+DEV_MIRRORLIST = "https://packages.ro-asd.org/channels/fedora/$releasever/dev/$basearch.txt"
 
 # section -> (URL key, URL, enabled). The active beta uses the signed R2 channel;
 # no other sections (legacy or source repositories) are allowed.
@@ -85,6 +85,10 @@ def main() -> int:
         for section, (url_key, url, enabled) in EXPECTED.items():
             cfg = parser[section]
             other_key = "baseurl" if url_key == "mirrorlist" else "mirrorlist"
+            # The channel tree must follow the installed Fedora release so that a
+            # release upgrade (dnf system-upgrade --releasever=N) switches channels.
+            if "$releasever" not in cfg.get("name", "") or re.search(r"/fedora/[0-9]+/", cfg.get(url_key, "")):
+                raise ValueError(f"{section}: Fedora release must come from $releasever")
             if cfg.get(url_key) != url or other_key in cfg:
                 raise ValueError(f"{section}: {url_key} mismatch")
             if cfg.get("enabled") != enabled:
