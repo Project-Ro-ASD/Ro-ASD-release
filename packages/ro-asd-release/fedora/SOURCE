@@ -1,0 +1,20 @@
+# Fedora'nın işlevsel release dosyaları, değiştirilmeden kopyalandı.
+# Kaynak: fedora-release-common-44-19.noarch.rpm ve fedora-release-identity-kde-desktop-44-19.noarch.rpm (Fedora 44, MIT).
+# Biçim: sha256  yol (paketteki yol: /<yol>). scripts/check-version.py denetler.
+294c538b9bcc07b3700f115dc2f1febe46694987bab6c4bbacd7152c964c9221  etc/dnf/protected.d/plasma-desktop.conf
+35763c035e40077929d797cff9e5578ea7b9012420a14fe85e610421603f049f  Fedora-Legal-README.txt
+e98708047560db5a5bcf7495c3108709760cbf6202df7b216cbd7918725e7d0f  LICENSE
+cdf2c7a0ef9bdb27287bb35e415558e9af4ea3dd6a9debe898c1a3eb4c84a1f2  usr/lib/issue
+33d56eb721a284b3e8a9b36f97c952a85702b7fab04daebcea84d1db245cd04f  usr/lib/issue.net
+d5e188e613e26fef13c3d14212c38f998c71208bcbc3f58033a62adca33180d4  usr/lib/rpm/macros.d/macros.dist
+9179bdda5d8278b2274e41cf22e5bdbfeed14e972bbf44069112bc924f2480b5  usr/lib/swidtag/fedoraproject.org/org.fedoraproject.Fedora-44.swidtag
+8ae599ce36943fcf4313d1024ecd1f635dc72c8ed38df309d03f7efe58e2e465  usr/lib/swidtag/fedoraproject.org/org.fedoraproject.Fedora-edition.swidtag
+a9ad58b04ea3356bacd036cc7980860deef396b18869a0ff7d2fe601aea20240  usr/lib/systemd/system-preset/80-kde-desktop.preset
+8f3fb70ebf5395787073ff7a02e85c7f3f25b8ca92c429329e63da73b1ccdfe1  usr/lib/systemd/system-preset/81-desktop.preset
+c802aaec9db719c3569e592190db86367c96e86452a95665eefda6692a7883dc  usr/lib/systemd/system-preset/85-display-manager.preset
+1d41ebae4a396e3c0579aba9db5516e1e412172bacae31ec9ed43b4ddb1ae25f  usr/lib/systemd/system-preset/90-default.preset
+3127b197b9eae62eb84eeed69b0413419612238332006183e36a3fba89578378  usr/lib/systemd/system-preset/99-default-disable.preset
+73c60a7416bc6aa2b2ab360b25c8320163b409f08117aefad3899e26adf70d30  usr/lib/systemd/user-preset/90-default-user.preset
+3127b197b9eae62eb84eeed69b0413419612238332006183e36a3fba89578378  usr/lib/systemd/user-preset/99-default-disable.preset
+76defa9de0f8562cb9df339bd4c4a21df7f820f7ba985edabd1d90783dc56a67  usr/lib/system-release-cpe
+3cd592db7aa6888d61e097241232125586947add172170c39a0c217984871696  usr/share/dnf5/libdnf.conf.d/20-fedora-defaults.conf

@@ -71,7 +71,7 @@ jobs:
             bash -lc '
               set -euo pipefail
               dnf --assumeyes --setopt=install_weak_deps=False install \
-                git rpm-build python3 tar gzip findutils coreutils
+                git rpm-build python3 tar gzip findutils coreutils librsvg2-tools
               bash ./scripts/build-branding-rpm.sh
               python3 ./scripts/verify-build.py dist --component ro-asd-branding
             '

@@ -72,9 +72,22 @@ defaults one domain at a time after ownership and upgrade behavior are tested.
 | Version | File | Setting | Decision |
 | --- | --- | --- | --- |
 | 0.2.0 | `/etc/xdg/ksmserverrc` | `[General] confirmLogout=false` | 2026-12-12: no logout/shutdown confirmation screen |
+| 0.3.0 | `/etc/xdg/kde-mimeapps.list` | `[Default Applications]` image/\*, video/\* → `ro-gallery.desktop` | 2026-12-15 (Faz 2): Gwenview/Dragon ship no more; Ro-Gallery opens images and videos |
+| 0.3.0 | `/etc/xdg/kglobalshortcutsrc` | `[services][org.ro_asd.ro_screenshot.desktop]` Print, Shift+Print, Alt+Print; `CaptureLastRegion=none` | 2026-12-15 (Faz 2): Spectacle ships no more; Print runs ro-ScreenShot. Global Ctrl+Shift+R would steal browser hard-reload |
 
 Session behavior (confirmation, session restore) belongs to `ro-asd-defaults`;
 the look of the logout screen stays with `ro-theme` (Ro-Theme-Docs
 `tema/13-logout-screen.md`). Fedora's `kde-settings` keeps its own
 `ksmserverrc` in `/usr/share/kde-settings/kde-profile/default/xdg/`, which
 `/etc/xdg` overrides key by key; that file is not replaced.
+
+Default applications use `/etc/xdg/kde-mimeapps.list`. Fedora's `kde-settings`
+ships its own `kde-mimeapps.list` (Gwenview, Dragon) in
+`/usr/share/kde-settings/kde-profile/default/xdg/`; Plasma's `XDG_CONFIG_DIRS`
+lists `/etc/xdg` first, so the Ro-ASD file wins type by type and the Fedora file
+is not replaced. A user's `~/.config/mimeapps.list` always wins.
+
+Global shortcuts use the `[services]` group of `kglobalshortcutsrc`.
+kglobalacceld loads these groups before the desktop files under
+`/usr/share/kglobalaccel/`, so ro-ScreenShot keeps Print even if Spectacle is
+installed later.

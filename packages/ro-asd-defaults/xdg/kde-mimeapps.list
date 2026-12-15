@@ -1,0 +1,71 @@
+# Ro-ASD dağıtım varsayılanı (ro-asd-defaults): resim ve video dosyaları Ro-Gallery ile açılır.
+# Kullanıcının ~/.config/mimeapps.list seçimleri her zaman önceliklidir.
+# Türler Ro-Gallery'nin açtığı uzantılardan (ro-gallery-core library.rs) shared-mime-info
+# kanonik adlarıyla yazıldı. KDE ve GLib bu dosyayı XDG_CONFIG_DIRS içinde, Fedora'nın
+# kde-settings kde-mimeapps.list dosyasından önce okur.
+
+[Added Associations]
+# Resim
+image/jpeg=ro-gallery.desktop;
+image/png=ro-gallery.desktop;
+image/gif=ro-gallery.desktop;
+image/bmp=ro-gallery.desktop;
+image/webp=ro-gallery.desktop;
+image/tiff=ro-gallery.desktop;
+image/heif=ro-gallery.desktop;
+image/avif=ro-gallery.desktop;
+image/jxl=ro-gallery.desktop;
+image/x-adobe-dng=ro-gallery.desktop;
+image/vnd.microsoft.icon=ro-gallery.desktop;
+image/svg+xml=ro-gallery.desktop;
+# Video
+video/mp4=ro-gallery.desktop;
+video/quicktime=ro-gallery.desktop;
+video/x-matroska=ro-gallery.desktop;
+video/webm=ro-gallery.desktop;
+video/vnd.avi=ro-gallery.desktop;
+video/x-ms-wmv=ro-gallery.desktop;
+application/vnd.ms-asf=ro-gallery.desktop;
+video/x-flv=ro-gallery.desktop;
+video/3gpp=ro-gallery.desktop;
+video/3gpp2=ro-gallery.desktop;
+video/mp2t=ro-gallery.desktop;
+video/mpeg=ro-gallery.desktop;
+video/ogg=ro-gallery.desktop;
+video/x-ogm+ogg=ro-gallery.desktop;
+video/dv=ro-gallery.desktop;
+application/mxf=ro-gallery.desktop;
+application/vnd.rn-realmedia=ro-gallery.desktop;
+
+[Default Applications]
+# Resim
+image/jpeg=ro-gallery.desktop;
+image/png=ro-gallery.desktop;
+image/gif=ro-gallery.desktop;
+image/bmp=ro-gallery.desktop;
+image/webp=ro-gallery.desktop;
+image/tiff=ro-gallery.desktop;
+image/heif=ro-gallery.desktop;
+image/avif=ro-gallery.desktop;
+image/jxl=ro-gallery.desktop;
+image/x-adobe-dng=ro-gallery.desktop;
+image/vnd.microsoft.icon=ro-gallery.desktop;
+image/svg+xml=ro-gallery.desktop;
+# Video
+video/mp4=ro-gallery.desktop;
+video/quicktime=ro-gallery.desktop;
+video/x-matroska=ro-gallery.desktop;
+video/webm=ro-gallery.desktop;
+video/vnd.avi=ro-gallery.desktop;
+video/x-ms-wmv=ro-gallery.desktop;
+application/vnd.ms-asf=ro-gallery.desktop;
+video/x-flv=ro-gallery.desktop;
+video/3gpp=ro-gallery.desktop;
+video/3gpp2=ro-gallery.desktop;
+video/mp2t=ro-gallery.desktop;
+video/mpeg=ro-gallery.desktop;
+video/ogg=ro-gallery.desktop;
+video/x-ogm+ogg=ro-gallery.desktop;
+video/dv=ro-gallery.desktop;
+application/mxf=ro-gallery.desktop;
+application/vnd.rn-realmedia=ro-gallery.desktop;

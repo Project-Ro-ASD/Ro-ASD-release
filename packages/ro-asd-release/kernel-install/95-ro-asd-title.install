@@ -1,0 +1,115 @@
+#!/usr/bin/bash
+# Ro-ASD: GRUB menüsündeki BLS girdisi başlıklarını Ro-ASD biçimine çevirir.
+#
+# Fedora'nın 20-grub.install kancası girdiyi "Ro-ASD (6.17.9-300.fc44.x86_64) 44 Beta"
+# başlığıyla yazar; 51-dracut-rescue.install kurtarma girdisini o dosyadan kopyalar.
+# Bu kanca ikisinden sonra çalışır ve yalnız "title" satırını değiştirir:
+#   çekirdek girdisi  -> "Start Ro-ASD (6.17.9)"
+#   kurtarma girdisi  -> "Ro-ASD (kurtarma)"
+# Girdinin diğer satırlarına, EFI klasörüne ve grubenv'e dokunmaz.
+#
+# kernel-install: 95-ro-asd-title.install add <sürüm> <dizin> <çekirdek>
+# Paket kurulumu:  95-ro-asd-title.install --all   (bu makinenin bütün girdileri)
+
+set -u
+
+BLS_DIR="${RO_ASD_BLS_DIR:-/boot/loader/entries}"
+
+product_name() {
+    local NAME=""
+    if [[ -r /etc/os-release ]]; then
+        # shellcheck disable=SC1091
+        . /etc/os-release
+    elif [[ -r /usr/lib/os-release ]]; then
+        # shellcheck disable=SC1091
+        . /usr/lib/os-release
+    fi
+    printf '%s' "${NAME:-Ro-ASD}"
+}
+
+machine_id() {
+    if [[ -n "${KERNEL_INSTALL_MACHINE_ID:-}" ]]; then
+        printf '%s' "$KERNEL_INSTALL_MACHINE_ID"
+    elif [[ -r /etc/machine-id ]]; then
+        local id
+        read -r id < /etc/machine-id
+        printf '%s' "$id"
+    fi
+}
+
+# "6.17.9-300.fc44.x86_64" -> "6.17.9"; "+debug" çeşidi ve "~debug" kopyası işaretlenir.
+kernel_title() {
+    local name="$1" version="$2" debug="$3"
+    local short="${version%%-*}"
+    local suffix=""
+    if [[ "$version" == *+debug* || "$debug" == 1 ]]; then
+        suffix=", hata ayıklama"
+    fi
+    printf 'Start %s (%s%s)' "$name" "$short" "$suffix"
+}
+
+# Girdinin yalnız ilk "title" satırını değiştirir; dosya aynı dizinde yeniden yazılır.
+set_title() {
+    local entry="$1" title="$2"
+    [[ -f "$entry" ]] || return 0
+    if grep -qxF "title $title" "$entry"; then
+        return 0
+    fi
+    local tmp
+    tmp="$(mktemp "${entry}.XXXXXX")" || return 1
+    if ! awk -v t="$title" '!done && /^title[ \t]/ { print "title " t; done = 1; next } { print }' \
+            "$entry" > "$tmp"; then
+        rm -f "$tmp"
+        return 1
+    fi
+    chmod --reference="$entry" "$tmp" 2>/dev/null || chmod 0600 "$tmp"
+    mv -f "$tmp" "$entry" || { rm -f "$tmp"; return 1; }
+    if command -v restorecon >/dev/null 2>&1; then
+        restorecon "$entry" >/dev/null 2>&1 || :
+    fi
+}
+
+retitle_kernel() {
+    local mid="$1" version="$2" name="$3"
+    set_title "${BLS_DIR}/${mid}-${version}.conf" "$(kernel_title "$name" "$version" 0)"
+    set_title "${BLS_DIR}/${mid}-${version}~debug.conf" "$(kernel_title "$name" "$version" 1)"
+}
+
+retitle_rescue() {
+    local mid="$1" name="$2"
+    set_title "${BLS_DIR}/${mid}-0-rescue.conf" "${name} (kurtarma)"
+}
+
+main() {
+    local mid name
+    mid="$(machine_id)"
+    [[ -n "$mid" ]] || exit 0
+    [[ -d "$BLS_DIR" ]] || exit 0
+    name="$(product_name)"
+
+    case "${1:-}" in
+        add)
+            [[ -n "${2:-}" ]] || exit 0
+            retitle_kernel "$mid" "$2" "$name"
+            retitle_rescue "$mid" "$name"
+            ;;
+        --all)
+            local entry base version
+            for entry in "${BLS_DIR}/${mid}-"*.conf; do
+                [[ -f "$entry" ]] || continue
+                base="${entry##*/}"
+                base="${base%.conf}"
+                version="${base#"${mid}-"}"
+                case "$version" in
+                    0-rescue) retitle_rescue "$mid" "$name" ;;
+                    *~debug) retitle_kernel "$mid" "${version%~debug}" "$name" ;;
+                    *) retitle_kernel "$mid" "$version" "$name" ;;
+                esac
+            done
+            ;;
+    esac
+    # Başlık değiştirilemese de çekirdek kurulumu durdurulmaz.
+    exit 0
+}
+
+main "$@"

@@ -23,8 +23,9 @@ find "${dist_dir}" -maxdepth 1 -type f \
 
 install -m 0644 "${repo_root}/LICENSE" "${source_dir}/LICENSE"
 install -m 0644 "${repo_root}/README.md" "${source_dir}/README.md"
-install -m 0644 "${repo_root}/docs/BRANDING-CONTRACT-V1.md" "${source_dir}/BRANDING-CONTRACT-V1.md"
-install -m 0644 "${pkg_dir}/branding-contract-v1.json" "${source_dir}/branding-contract-v1.json"
+install -m 0644 "${repo_root}/docs/BRANDING-CONTRACT-V2.md" "${source_dir}/BRANDING-CONTRACT-V2.md"
+install -m 0644 "${pkg_dir}/branding-contract-v2.json" "${source_dir}/branding-contract-v2.json"
+cp -a "${pkg_dir}/logos" "${source_dir}/logos"
 
 tar --sort=name --mtime='@0' --owner=0 --group=0 --numeric-owner \
   -C "${work_dir}" -czf "${topdir}/SOURCES/${source_name}.tar.gz" "${source_name}"
@@ -35,6 +36,11 @@ rpmbuild -ba \
   --define "_tmppath ${work_dir}/tmp" \
   --define "dist .fc44" \
   "${topdir}/SPECS/ro-asd-branding.spec"
+
+# Paketin dosya listesi PAYLOADS.json ile birebir aynı olmalı.
+for rpm_file in "${topdir}"/RPMS/noarch/*.noarch.rpm; do
+  python3 "${repo_root}/scripts/check-branding-policy.py" --rpm "${rpm_file}"
+done
 
 find "${topdir}/RPMS" "${topdir}/SRPMS" -type f -name '*.rpm' \
   -exec cp -p -- '{}' "${dist_dir}/" \;

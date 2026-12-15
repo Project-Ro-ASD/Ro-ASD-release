@@ -56,6 +56,22 @@
       "value": "false",
       "decided": "2026-12-12",
       "reason": "Kapatma/yeniden başlatma onay ekranı gösterilmez"
+    },
+    {
+      "path": "/etc/xdg/kde-mimeapps.list",
+      "group": "Default Applications",
+      "key": "image/*, video/*",
+      "value": "ro-gallery.desktop",
+      "decided": "2026-12-15",
+      "reason": "Faz 2: Gwenview, Dragon ve Elisa yüklü gelmez; resim ve video dosyaları Ro-Gallery ile açılır"
+    },
+    {
+      "path": "/etc/xdg/kglobalshortcutsrc",
+      "group": "services][org.ro_asd.ro_screenshot.desktop",
+      "key": "CaptureFullscreen",
+      "value": "Print",
+      "decided": "2026-12-15",
+      "reason": "Faz 2: Spectacle yüklü gelmez; Print tuşu ro-ScreenShot'a bağlanır (Shift/Alt+Print da). CaptureLastRegion=none: Ctrl+Shift+R genel kısayol olarak uygulamalarla çakışır"
     }
   ]
 }

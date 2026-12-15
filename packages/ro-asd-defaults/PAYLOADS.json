@@ -10,6 +10,16 @@
       "path": "/etc/xdg/ksmserverrc",
       "class": "xdg-default",
       "source": "xdg/ksmserverrc"
+    },
+    {
+      "path": "/etc/xdg/kde-mimeapps.list",
+      "class": "xdg-default",
+      "source": "xdg/kde-mimeapps.list"
+    },
+    {
+      "path": "/etc/xdg/kglobalshortcutsrc",
+      "class": "xdg-default",
+      "source": "xdg/kglobalshortcutsrc"
     }
   ]
 }

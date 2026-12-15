@@ -1,0 +1,84 @@
+{
+  "schema_version": 2,
+  "component": "ro-asd-branding",
+  "fedora_release": 44,
+  "contract_document": "docs/BRANDING-CONTRACT-V2.md",
+  "distribution": {
+    "id": "ro-asd",
+    "id_like": "fedora",
+    "name": "Ro-ASD",
+    "pretty_name": "Ro-ASD 44 Beta",
+    "logo_icon": "ro-asd-logo",
+    "base_distribution": "Fedora Linux",
+    "base_release": "44",
+    "homepage": "https://ro-asd.org/"
+  },
+  "principles": {
+    "replace_fedora_release_files": false,
+    "provide_system_release": false,
+    "provide_system_logos": true,
+    "overwrite_fedora_logo_paths": true,
+    "duplicate_theme_assets": false
+  },
+  "logo_source": {
+    "repository": "https://github.com/Project-Ro-ASD/Ro-Theme",
+    "commit": "6de785e5cd86e7c43a96e4499f337cf783cc29be",
+    "path": "assets/brand",
+    "pull_request": 82
+  },
+  "package_relations": {
+    "provides": [
+      "system-logos"
+    ],
+    "obsoletes": [
+      "fedora-logos",
+      "breeze-icon-theme-fedora"
+    ],
+    "conflicts": [
+      "fedora-logos",
+      "generic-logos",
+      "breeze-icon-theme-fedora"
+    ]
+  },
+  "delegated_domains": {
+    "release_identity": "ro-asd-release",
+    "visual_theme": "ro-theme",
+    "defaults": "ro-asd-defaults"
+  },
+  "allowed_exact_paths": [
+    "/usr/share/pixmaps/system-logo-white.png",
+    "/usr/share/plymouth/themes/spinner/watermark.png"
+  ],
+  "allowed_icon_names": [
+    "ro-asd-logo",
+    "fedora-logo-icon",
+    "start-here"
+  ],
+  "allowed_path_prefixes": [
+    "/usr/share/ro-asd/branding/"
+  ],
+  "reserved_exact_paths": [
+    "/usr/lib/os-release",
+    "/etc/os-release",
+    "/etc/fedora-release",
+    "/etc/system-release",
+    "/etc/redhat-release"
+  ],
+  "reserved_path_prefixes": [
+    "/boot/",
+    "/etc/yum.repos.d/",
+    "/etc/pki/rpm-gpg/",
+    "/usr/share/plasma/",
+    "/usr/share/wallpapers/",
+    "/usr/share/backgrounds/",
+    "/usr/share/plymouth/themes/ro-theme/",
+    "/usr/share/ro-theme/"
+  ],
+  "untouchable_internal_names": [
+    "fedora-* package names",
+    "fc44 dist tag and uname -r",
+    "EFI/fedora",
+    "dnf repo ids and RPM-GPG-KEY-fedora",
+    "VERSION_ID=44, ID_LIKE=fedora, %{fedora}, $releasever"
+  ]
+}

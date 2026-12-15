@@ -34,6 +34,8 @@ find "${dist_dir}" -maxdepth 1 -type f \
 
 install -m 0644 "${repo_root}/LICENSE" "${source_dir}/LICENSE"
 install -m 0644 "${repo_root}/README.md" "${source_dir}/README.md"
+pkg_dir="${repo_root}/packages/ro-asd-release"
+cp -a "${pkg_dir}/identity" "${pkg_dir}/kernel-install" "${pkg_dir}/fedora" "${source_dir}/"
 python3 "${repo_root}/scripts/render-release-metadata.py" \
   --version-file "${version_file}" \
   --output-dir "${source_dir}"
