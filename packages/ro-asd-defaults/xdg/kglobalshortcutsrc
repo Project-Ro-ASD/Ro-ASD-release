@@ -1,0 +1,16 @@
+# Ro-ASD dağıtım varsayılanı (ro-asd-defaults). Kullanıcının ~/.config/kglobalshortcutsrc
+# değeri her zaman önceliklidir; Sistem Ayarları > Klavye > Kısayollar'dan değiştirilebilir.
+#
+# Print tuşu ro-ScreenShot'a bağlanır. ro-ScreenShot'ın .desktop dosyası bu tuşları
+# X-KDE-Shortcuts ile zaten öneriyor; buradaki grup kglobalaccel'e, /usr/share/kglobalaccel
+# altındaki uygulamalardan (ör. sonradan kurulan Spectacle) önce yüklenir, böylece
+# Print çakışmasında ro-ScreenShot kazanır.
+#
+# CaptureLastRegion (.desktop önerisi Ctrl+Shift+R) boş bırakılır: genel kısayol olarak
+# tarayıcılardaki önbelleksiz yenileme ve başka uygulamaların Ctrl+Shift+R kısayolunu çalar.
+
+[services][org.ro_asd.ro_screenshot.desktop]
+CaptureFullscreen=Print
+CaptureRegion=Shift+Print
+CaptureWindow=Alt+Print
+CaptureLastRegion=none
