@@ -77,6 +77,10 @@ değiştirmez:
 - `EFI/fedora` klasörü. İmzalı shim ve GRUB bu yolu bekler.
 - dnf depo kimlikleri (`fedora`, `updates` ...) ve `RPM-GPG-KEY-fedora*`.
 - `VERSION_ID=44`, `ID_LIKE=fedora`, `%{fedora}` makrosu ve `$releasever`.
+- `/usr/lib/ro-asd/release.json` içindeki `base.distribution` alanı
+  `"Fedora Linux"` kalır. Bu alan ürün adını değil tabanı anlatır;
+  ro-Installer kurulum öncesi denetimi bu değeri bekler, farklıysa
+  `release_metadata_mismatch` ile durur.
 
 `check-version.py` ve `check-branding-policy.py` bu yollara dosya koyan ya da
 bu adları değiştiren bir spec'i reddeder.

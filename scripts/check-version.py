@@ -10,8 +10,11 @@ RPM-GPG-KEY-fedora) stay untouched.
 from __future__ import annotations
 
 import hashlib
+import json
 import re
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 from version_lib import load_version, validate_version
@@ -117,8 +120,48 @@ def check_vendored_fedora_files() -> None:
             raise ValueError(f"macros.dist içinde beklenen satır yok: {pattern.pattern}")
 
 
+# ro-Installer install_preflight.dart /usr/lib/ro-asd/release.json'ı bu değerlerle
+# karşılaştırır; farklıysa kurulum "release_metadata_mismatch" ile durur.
+# base.distribution tabanı anlatır, ürün adını değil: kimlik Ro-ASD olsa da
+# "Fedora Linux" kalır.
+INSTALLER_RELEASE_CONTRACT = {
+    ("schema_version",): "ro-asd-release-metadata-v1",
+    ("product", "name"): "Ro-ASD",
+    ("product", "release"): 44,
+    ("base", "distribution"): "Fedora Linux",
+    ("base", "release"): 44,
+    ("primary_architecture",): "x86_64",
+}
+
+
+def check_installer_release_contract() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(
+            [
+                sys.executable,
+                str(ROOT / "scripts/render-release-metadata.py"),
+                "--version-file",
+                str(ROOT / "VERSION.yaml"),
+                "--output-dir",
+                tmp,
+            ],
+            check=True,
+        )
+        data = json.loads((Path(tmp) / "release.json").read_text(encoding="utf-8"))
+    for keys, expected in INSTALLER_RELEASE_CONTRACT.items():
+        value = data
+        for key in keys:
+            value = value.get(key) if isinstance(value, dict) else None
+        if value != expected:
+            raise ValueError(
+                f"release.json {'.'.join(keys)}: ro-Installer {expected!r} bekliyor, "
+                f"{value!r} üretildi"
+            )
+
+
 def main() -> int:
     try:
+        check_installer_release_contract()
         values = load_version(ROOT / "VERSION.yaml")
         validate_version(values)
         spec = (PKG / "ro-asd-release.spec").read_text(encoding="utf-8")
@@ -168,7 +211,7 @@ def main() -> int:
         for token in ("EFI/fedora", "grub2-editenv", "grub2-mkconfig"):
             if token in hook_text:
                 raise ValueError(f"kernel-install kancası dokunulmayacak kapsam içeriyor: {token}")
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
         print(f"HATA: {error}", file=sys.stderr)
         return 1
     print("OK: VERSION.yaml, ro-asd-release.spec ve kimlik sözleşmesi (v2) uyumlu")
