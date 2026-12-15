@@ -9,11 +9,11 @@ Depoda bağımsız kaynak RPM aileleri planlanır:
 
 | Paket ailesi | Sahip olduğu alan | Bugünkü durum |
 | --- | --- | --- |
-| `ro-asd-release` | Makinece okunabilir Ro-ASD/Fedora sürüm metadatası | İlk çalışan RPM iskeleti |
+| `ro-asd-release` | Sistem kimliği (`os-release`, `system-release`), Fedora'nın işlevsel release dosyaları, GRUB başlıkları, sürüm metadatası | 0.2.0: `fedora-release*` yerine geçer |
 | `ro-asd-keyring` | Ro-ASD public trust anahtarları | İlk çalışan RPM iskeleti |
 | `ro-asd-repos` | İstemci repo dosyaları | İlk çalışan RPM iskeleti |
-| `ro-asd-branding` | Logo, ad ve dağıtım kimliği varlıkları | Branding contract v1 + ilk RPM iskeleti |
-| `ro-asd-defaults` | Paketlenmiş masaüstü ve sistem varsayılanları | Ownership contract v1; 0.2.0 ilk varsayılan (`ksmserverrc`) |
+| `ro-asd-branding` | Dağıtım logoları (`system-logos`) | Branding contract v2; 0.2.0: `fedora-logos` yerine geçer |
+| `ro-asd-defaults` | Paketlenmiş masaüstü ve sistem varsayılanları | Ownership contract v1; 0.3.0: Ro-Gallery mime eşlemesi, Print → ro-ScreenShot |
 | `ro-asd-kernel-policy` | Kararlı/deneysel/fallback çekirdek yaşam döngüsü politikası | Policy contract v1 + güvenli foundation RPM |
 | `ro-asd-desktop-standard` | Standart profil meta-paketi | Profile contract v1 + foundation meta-package |
 
@@ -29,8 +29,12 @@ dosyaları kurar:
 - `/usr/lib/ro-asd/release`
 - `/etc/ro-asd-release` sembolik bağı
 
-Bu aşamada `/usr/lib/os-release`, Fedora logo/marka dosyaları, çekirdek
-politikası veya `system-release` provides/obsoletes değiştirilmez.
+`ro-asd-release` 0.2.0 ile sistem kimliğini de sahiplenir (Branding Contract v2):
+`/usr/lib/os-release` (`NAME="Ro-ASD"`, `ID=ro-asd`, `ID_LIKE=fedora`,
+`VERSION_ID=44`), `/etc/system-release`, `/etc/issue` ve GRUB girdi başlıkları
+(`Start Ro-ASD (x.y.z)`). `fedora-release*` paketlerini `Obsoletes` ile kaldırır;
+Fedora'nın `macros.dist`, preset, dnf5 ve CPE dosyalarını değiştirmeden taşır.
+Ayrıntılar `docs/BRANDING-CONTRACT-V2.md` içindedir.
 
 `ro-asd-repos` şu DNF kanallarını tanımlar:
 
@@ -107,7 +111,6 @@ Private signing key hiçbir zaman bu depoya veya keyring RPM'ine girmez.
 
 ## Bilinçli olarak bekletilen işler
 
-- Fedora kimlik dosyalarının değiştirilmesi
 - KIWI compose ve ISO üretimi
 - Diğer paket ailelerinin production producer workflow'a bağlanması
 
@@ -127,14 +130,15 @@ Tema, wallpaper, icon/cursor, Plymouth ve mevcut tema KConfig dosyaları
 
 ## Branding ownership modeli
 
-`ro-asd-branding` Ro-ASD'ye özgü görünür dağıtım kimliğinin sahibi olarak
-ayrılır. İlk `0.1.0` sürümü yalnız machine-readable branding contract taşır;
-Fedora release dosyalarını veya Fedora-owned logo yollarını değiştirmez.
+Branding Contract v2 (`docs/BRANDING-CONTRACT-V2.md`) ile kullanıcının gördüğü
+ad ve logo Ro-ASD olur; Fedora'nın iç adları (paket adları, `fc44`,
+`EFI/fedora`, depo kimlikleri, `VERSION_ID=44`, `$releasever`) değişmez.
 
-Mevcut Ro-Theme logosu v1'de Ro-Theme sahipliğinde kalır. Logo asset'leri
-branding paketine ancak tek canonical source-of-truth belirlendikten sonra
-taşınacaktır. Ayrıntılı sınırlar `docs/BRANDING-CONTRACT-V1.md` ve
-`packages/ro-asd-branding/branding-contract-v1.json` içindedir.
+`ro-asd-branding` 0.2.0 `system-logos` sağlar ve `fedora-logos` ile
+`breeze-icon-theme-fedora` paketlerinin yerini alır. Logo kaynağı Ro-Theme
+`assets/brand/*.svg` dosyalarıdır (`packages/ro-asd-branding/logos/SOURCE`);
+PNG boyutları derlemede `rsvg-convert` ile üretilir. Paketin dosya listesi
+`packages/ro-asd-branding/PAYLOADS.json` ile birebir denetlenir.
 
 
 ## Desktop standard profile modeli
