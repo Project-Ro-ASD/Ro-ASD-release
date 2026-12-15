@@ -58,12 +58,12 @@
       "reason": "Kapatma/yeniden başlatma onay ekranı gösterilmez"
     },
     {
-      "path": "/etc/xdg/kde-mimeapps.list",
+      "path": "/etc/xdg/mimeapps.list",
       "group": "Default Applications",
-      "key": "image/*, video/*",
-      "value": "ro-gallery.desktop",
+      "key": "image/*, video/*, appstream/flatpak/rpm",
+      "value": "ro-gallery.desktop, org.projectro.RoStore.desktop",
       "decided": "2026-12-15",
-      "reason": "Faz 2: Gwenview, Dragon ve Elisa yüklü gelmez; resim ve video dosyaları Ro-Gallery ile açılır"
+      "reason": "Faz 2: Gwenview, Dragon, Elisa ve Discover yüklü gelmez; resim ve video Ro-Gallery, appstream://, flatpak ve .rpm Ro-Store ile açılır"
     },
     {
       "path": "/etc/xdg/kglobalshortcutsrc",
@@ -73,5 +73,55 @@
       "decided": "2026-12-15",
       "reason": "Faz 2: Spectacle yüklü gelmez; Print tuşu ro-ScreenShot'a bağlanır (Shift/Alt+Print da). CaptureLastRegion=none: Ctrl+Shift+R genel kısayol olarak uygulamalarla çakışır"
     }
-  ]
+  ],
+  "default_applications": {
+    "file": "/etc/xdg/mimeapps.list",
+    "forbidden_handlers": [
+      "org.kde.discover.desktop",
+      "org.kde.discover.urlhandler.desktop",
+      "org.kde.gwenview.desktop",
+      "org.kde.dragonplayer.desktop",
+      "org.kde.spectacle.desktop"
+    ],
+    "handlers": {
+      "ro-gallery.desktop": [
+        "image/jpeg",
+        "image/png",
+        "image/gif",
+        "image/bmp",
+        "image/webp",
+        "image/tiff",
+        "image/heif",
+        "image/avif",
+        "image/jxl",
+        "image/x-adobe-dng",
+        "image/vnd.microsoft.icon",
+        "image/svg+xml",
+        "video/mp4",
+        "video/quicktime",
+        "video/x-matroska",
+        "video/webm",
+        "video/vnd.avi",
+        "video/x-ms-wmv",
+        "application/vnd.ms-asf",
+        "video/x-flv",
+        "video/3gpp",
+        "video/3gpp2",
+        "video/mp2t",
+        "video/mpeg",
+        "video/ogg",
+        "video/x-ogm+ogg",
+        "video/dv",
+        "application/mxf",
+        "application/vnd.rn-realmedia"
+      ],
+      "org.projectro.RoStore.desktop": [
+        "x-scheme-handler/appstream",
+        "x-scheme-handler/flatpak+https",
+        "application/x-rpm",
+        "application/vnd.flatpak.ref",
+        "application/vnd.flatpak.repo"
+      ]
+    }
+  }
 }

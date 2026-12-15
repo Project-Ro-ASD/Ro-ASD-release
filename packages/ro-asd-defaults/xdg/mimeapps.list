@@ -1,8 +1,16 @@
-# Ro-ASD dağıtım varsayılanı (ro-asd-defaults): resim ve video dosyaları Ro-Gallery ile açılır.
-# Kullanıcının ~/.config/mimeapps.list seçimleri her zaman önceliklidir.
-# Türler Ro-Gallery'nin açtığı uzantılardan (ro-gallery-core library.rs) shared-mime-info
-# kanonik adlarıyla yazıldı. KDE ve GLib bu dosyayı XDG_CONFIG_DIRS içinde, Fedora'nın
-# kde-settings kde-mimeapps.list dosyasından önce okur.
+# Ro-ASD dağıtım varsayılanı (ro-asd-defaults). Kullanıcının ~/.config/mimeapps.list
+# seçimleri her zaman önceliklidir.
+# XDG sırası dizine göredir: /etc/xdg (XDG_CONFIG_DIRS'te ilk) Fedora kde-settings'in
+# kde-profile/default/xdg/kde-mimeapps.list dosyasından ve plasma-desktop'un
+# /usr/share/applications/kde-mimeapps.list dosyasından (Gwenview, Dragon, Discover) önce okunur.
+# Ad bilerek genel "mimeapps.list": [Added Associations] yalnız masaüstüne özel olmayan
+# dosyada geçerlidir (GLib kde-mimeapps.list içinde bu bölümü reddeder).
+# İçerik defaults-policy-v1.json default_applications ile aynı olmalı (check-defaults-policy.py).
+#
+# Resim ve video: Ro-Gallery. Türler Ro-Gallery'nin açtığı uzantılardan (ro-gallery-core
+# library.rs) shared-mime-info kanonik adlarıyla yazıldı.
+# appstream://, flatpak+https://, .rpm, .flatpakref, .flatpakrepo: Ro-Store (Discover yerine;
+# Ro-Store org.projectro.RoStore.desktop MimeType satırı).
 
 [Added Associations]
 # Resim
@@ -36,6 +44,12 @@ video/x-ogm+ogg=ro-gallery.desktop;
 video/dv=ro-gallery.desktop;
 application/mxf=ro-gallery.desktop;
 application/vnd.rn-realmedia=ro-gallery.desktop;
+# Ro-Store
+x-scheme-handler/appstream=org.projectro.RoStore.desktop;
+x-scheme-handler/flatpak+https=org.projectro.RoStore.desktop;
+application/x-rpm=org.projectro.RoStore.desktop;
+application/vnd.flatpak.ref=org.projectro.RoStore.desktop;
+application/vnd.flatpak.repo=org.projectro.RoStore.desktop;
 
 [Default Applications]
 # Resim
@@ -69,3 +83,9 @@ video/x-ogm+ogg=ro-gallery.desktop;
 video/dv=ro-gallery.desktop;
 application/mxf=ro-gallery.desktop;
 application/vnd.rn-realmedia=ro-gallery.desktop;
+# Ro-Store
+x-scheme-handler/appstream=org.projectro.RoStore.desktop;
+x-scheme-handler/flatpak+https=org.projectro.RoStore.desktop;
+application/x-rpm=org.projectro.RoStore.desktop;
+application/vnd.flatpak.ref=org.projectro.RoStore.desktop;
+application/vnd.flatpak.repo=org.projectro.RoStore.desktop;
