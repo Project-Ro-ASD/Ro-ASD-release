@@ -29,6 +29,56 @@ def spec_value(text: str, field: str) -> str:
         raise ValueError(f"spec missing {field}")
     return match.group(1)
 
+def parse_mimeapps(text: str) -> dict[str, dict[str, list[str]]]:
+    """[Bölüm] -> {mime: [desktop id, ...]}; yinelenen anahtar hatadır."""
+    sections: dict[str, dict[str, list[str]]] = {}
+    current = None
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("[") and line.endswith("]"):
+            current = sections.setdefault(line[1:-1], {})
+            continue
+        if current is None or "=" not in line:
+            raise ValueError(f"mimeapps satırı bölüm dışında ya da bozuk: {line}")
+        key, value = (part.strip() for part in line.split("=", 1))
+        if key in current:
+            raise ValueError(f"mimeapps yinelenen tür: {key}")
+        current[key] = [item for item in value.split(";") if item]
+    return sections
+
+
+def check_default_applications(policy: dict) -> None:
+    """mimeapps.list, politikadaki default_applications ile birebir aynı olmalı."""
+    spec = policy["default_applications"]
+    expected: dict[str, list[str]] = {}
+    for handler, mimes in spec["handlers"].items():
+        for mime in mimes:
+            if mime in expected:
+                raise ValueError(f"policy: {mime} iki uygulamaya verilmiş")
+            expected[mime] = [handler]
+    source = PKG / "xdg" / Path(spec["file"]).name
+    sections = parse_mimeapps(source.read_text(encoding="utf-8"))
+    if source.name != "mimeapps.list":
+        # XDG: masaüstüne özel (kde-mimeapps.list) dosyada yalnız [Default Applications]
+        # geçerlidir; GLib [Added Associations] bölümünü reddeder.
+        raise ValueError(f"varsayılan uygulama dosyası genel mimeapps.list olmalı: {source.name}")
+    for section in ("Added Associations", "Default Applications"):
+        if sections.get(section) != expected:
+            got = sections.get(section, {})
+            diff = sorted(
+                (set(got) ^ set(expected))
+                | {mime for mime in got.keys() & expected.keys() if got[mime] != expected[mime]}
+            )
+            raise ValueError(f"{source.name} [{section}] politikayla uyuşmuyor: {diff}")
+    forbidden = set(spec["forbidden_handlers"])
+    for section in sections.values():
+        for mime, handlers in section.items():
+            if forbidden & set(handlers):
+                raise ValueError(f"{source.name}: {mime} kaldırılan uygulamaya bağlı")
+
+
 def main() -> int:
     try:
         version = load_version(VERSION)
@@ -92,6 +142,11 @@ def main() -> int:
                 owned = {entry["path"] for entry in policy.get("owned_defaults", [])}
                 if path not in owned:
                     raise ValueError(f"xdg default missing from owned_defaults: {path}")
+        for entry in policy.get("owned_defaults", []):
+            # Eski yol (ör. kde-mimeapps.list) politikada kalırsa paket onu artık taşımaz.
+            if entry["path"] not in seen:
+                raise ValueError(f"owned_defaults path is not a payload: {entry['path']}")
+        check_default_applications(policy)
     except (OSError, KeyError, ValueError, json.JSONDecodeError) as error:
         print(f"HATA: {error}", file=sys.stderr)
         return 1

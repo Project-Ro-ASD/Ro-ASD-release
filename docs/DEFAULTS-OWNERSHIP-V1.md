@@ -74,6 +74,7 @@ defaults one domain at a time after ownership and upgrade behavior are tested.
 | 0.2.0 | `/etc/xdg/ksmserverrc` | `[General] confirmLogout=false` | 2026-12-12: no logout/shutdown confirmation screen |
 | 0.3.0 | `/etc/xdg/kde-mimeapps.list` | `[Default Applications]` image/\*, video/\* → `ro-gallery.desktop` | 2026-12-15 (Faz 2): Gwenview/Dragon ship no more; Ro-Gallery opens images and videos |
 | 0.4.0 | `/etc/xdg/kde-mimeapps.list` | `[Default Applications]` audio/\* → `org.roasd.RoMusic.desktop` | 2026-12-18: Elisa ships no more; Ro-Music opens audio files |
+| 0.5.0 | `/etc/xdg/mimeapps.list` | Replaces `/etc/xdg/kde-mimeapps.list` with the same image/video/audio rows; `x-scheme-handler/appstream`, `x-scheme-handler/flatpak+https`, `application/x-rpm`, `application/vnd.flatpak.ref`, `application/vnd.flatpak.repo` → `org.projectro.RoStore.desktop` | 2026-12-16/18: Discover and PackageKit ship no more; Ro-Store takes over (Ark also claims `application/x-rpm`). Exact list in `defaults-policy-v1.json` `default_applications` |
 | 0.3.0 | `/etc/xdg/kglobalshortcutsrc` | `[services][org.ro_asd.ro_screenshot.desktop]` Print, Shift+Print, Alt+Print; `CaptureLastRegion=none` | 2026-12-15 (Faz 2): Spectacle ships no more; Print runs ro-ScreenShot. Global Ctrl+Shift+R would steal browser hard-reload |
 
 Session behavior (confirmation, session restore) belongs to `ro-asd-defaults`;
@@ -82,11 +83,17 @@ the look of the logout screen stays with `ro-theme` (Ro-Theme-Docs
 `ksmserverrc` in `/usr/share/kde-settings/kde-profile/default/xdg/`, which
 `/etc/xdg` overrides key by key; that file is not replaced.
 
-Default applications use `/etc/xdg/kde-mimeapps.list`. Fedora's `kde-settings`
-ships its own `kde-mimeapps.list` (Gwenview, Dragon) in
-`/usr/share/kde-settings/kde-profile/default/xdg/`; Plasma's `XDG_CONFIG_DIRS`
-lists `/etc/xdg` first, so the Ro-ASD file wins type by type and the Fedora file
-is not replaced. A user's `~/.config/mimeapps.list` always wins.
+Default applications use `/etc/xdg/mimeapps.list`. Fedora's `kde-settings`
+ships its own `kde-mimeapps.list` (Gwenview, Dragon, Discover) in
+`/usr/share/kde-settings/kde-profile/default/xdg/` and `plasma-desktop` ships
+`/usr/share/applications/kde-mimeapps.list` (appstream → Discover). The XDG
+lookup is directory-major: `/etc/xdg` comes first in `XDG_CONFIG_DIRS` and every
+config directory comes before the data directories, so the Ro-ASD file wins type
+by type and neither Fedora file is replaced. The file is the generic
+`mimeapps.list`, not `kde-mimeapps.list`, because `[Added Associations]` is only
+valid in the non-desktop-specific file (GLib rejects it otherwise); Ro-Gallery's
+desktop file has no `MimeType` yet and needs those associations. A user's
+`~/.config/mimeapps.list` always wins.
 
 Global shortcuts use the `[services]` group of `kglobalshortcutsrc`.
 kglobalacceld loads these groups before the desktop files under
