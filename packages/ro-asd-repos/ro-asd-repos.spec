@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           ro-asd-repos
-Version:        0.1.7
+Version:        0.1.8
 Release:        1%{?dist}
 Summary:        Ro-ASD DNF repository definitions
 
@@ -35,6 +35,8 @@ install -Dpm 0644 ro-asd.repo \
 %config(noreplace) %{_sysconfdir}/yum.repos.d/ro-asd.repo
 
 %changelog
+* Wed Dec 16 2026 Project Ro-ASD <dev@ro-asd.invalid> - 0.1.8-1
+- Import the packaged Ro-ASD signing keys without an interactive prompt (auto_import_local_keys)
 * Mon Dec 14 2026 Project Ro-ASD <dev@ro-asd.invalid> - 0.1.7-1
 - Select the R2 channel tree by $releasever instead of a fixed Fedora 44 path
 * Thu Dec 10 2026 Project Ro-ASD <dev@ro-asd.invalid> - 0.1.6-1
