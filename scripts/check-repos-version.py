@@ -100,6 +100,11 @@ def main() -> int:
                 raise ValueError(f"{section}: trust key set mismatch")
             if section in {"ro-asd-dev", "ro-asd-beta", "ro-asd-stable"} and cfg.get("sslverify") != "1":
                 raise ValueError(f"{section}: TLS verification must be enabled")
+            # Without this, dnf5 asks to import the packaged repodata key and a background
+            # query (Ro-Store) waits for an answer forever while holding the system lock.
+            # dnf5 only auto-imports keys resolved inside /etc/pki/rpm-gpg or /usr/share/pki/rpm-gpg.
+            if cfg.get("auto_import_local_keys") != "1":
+                raise ValueError(f"{section}: packaged keys must import without a prompt")
             if cfg.get("skip_if_unavailable") != "0":
                 raise ValueError(f"{section}: repository must fail closed")
             # Every channel carries the same reviewed priority.

@@ -10,6 +10,7 @@ gpgkey=file:///etc/pki/rpm-gpg/REPODATA-GPG-KEY-ro-asd
        file:///etc/pki/rpm-gpg/RPM-GPG-KEY-ro-asd
 metadata_expire=300
 skip_if_unavailable=0
+auto_import_local_keys=1
 
 [ro-asd-beta]
 name=Ro-ASD Fedora $releasever Beta - $basearch
@@ -23,6 +24,7 @@ gpgkey=file:///etc/pki/rpm-gpg/REPODATA-GPG-KEY-ro-asd
        file:///etc/pki/rpm-gpg/RPM-GPG-KEY-ro-asd
 metadata_expire=300
 skip_if_unavailable=0
+auto_import_local_keys=1
 
 [ro-asd-stable]
 name=Ro-ASD Fedora $releasever Stable - $basearch
@@ -36,3 +38,4 @@ gpgkey=file:///etc/pki/rpm-gpg/REPODATA-GPG-KEY-ro-asd
        file:///etc/pki/rpm-gpg/RPM-GPG-KEY-ro-asd
 metadata_expire=300
 skip_if_unavailable=0
+auto_import_local_keys=1

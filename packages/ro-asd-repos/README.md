@@ -5,7 +5,7 @@ GPG anahtarını kuracak ayrı `noarch` paket olacaktır. Kanal adları, repo ki
 base URL yapısı, anahtar dosya adları ve snapshot biçimi Ro-Repo V2 yayın
 sözleşmesinde kesinleşmeden spec eklenmeyecektir.
 
-## Kanallar (0.1.7)
+## Kanallar (0.1.8)
 
 | Repo | Varsayılan | Kimler için |
 |---|---|---|
@@ -32,3 +32,15 @@ R2 kanalı tanımlıdır. Kaynak (SRPM) deposu R2'de indekslenmez.
 sırasında Ro-ASD depoları da `channels/fedora/45/...` ağacına geçer. O ağaç R2'de
 yayınlanmadıkça `skip_if_unavailable=0` yüzünden yükseltme hatayla durur; bu
 bilinçli bir emniyettir.
+
+## Anahtar içe aktarma (0.1.8)
+
+Depolar `repo_gpgcheck=1` ile imzalı meta veri ister. dnf5 bir kullanıcı ya da önbellek için
+depoyu ilk kez yüklerken imza anahtarını içe aktarmak için `Is this ok [y/N]` diye sorar.
+Arka planda çalışan bir sorgu (Ro-Store'un güncelleme denetimi gibi) bu soruya cevap veremez,
+sonsuza dek bekler ve sistem kilidini tutar; `dnf upgrade` ve depo ayarları da takılır.
+
+0.1.8 her bölüme `auto_import_local_keys=1` ekler. dnf5 yalnız yolu `/etc/pki/rpm-gpg` ya da
+`/usr/share/pki/rpm-gpg` içinde çözümlenen `file:///` anahtarlarını sormadan alır; bunlar imzalı
+`ro-asd-release` paketleriyle gelir. Uzak bir anahtar yine onay ister; imza denetimleri
+değişmez. `scripts/check-repos-version.py` ayarı zorunlu tutar.
