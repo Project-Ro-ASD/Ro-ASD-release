@@ -1,5 +1,5 @@
 Name:           ro-asd-defaults
-Version:        0.4.0
+Version:        0.5.0
 Release:        1%{?dist}
 Summary:        Ro-ASD distribution defaults policy contract
 
@@ -16,7 +16,9 @@ files under /etc/xdg; a user's own ~/.config value always takes precedence.
 
 Owned defaults:
 - ksmserverrc: no logout/shutdown confirmation screen (confirmLogout=false).
-- kde-mimeapps.list: images and videos open in Ro-Gallery, audio in Ro-Music.
+- mimeapps.list: images and videos open in Ro-Gallery, audio in Ro-Music;
+  appstream://, flatpak+https://, .rpm, .flatpakref and .flatpakrepo open in
+  Ro-Store.
 - kglobalshortcutsrc: the Print key family runs ro-ScreenShot.
 
 %prep
@@ -28,7 +30,7 @@ Owned defaults:
 install -Dpm 0644 defaults-policy-v1.json \
   %{buildroot}%{_datadir}/ro-asd/defaults/defaults-policy-v1.json
 install -Dpm 0644 xdg/ksmserverrc %{buildroot}%{_sysconfdir}/xdg/ksmserverrc
-install -Dpm 0644 xdg/kde-mimeapps.list %{buildroot}%{_sysconfdir}/xdg/kde-mimeapps.list
+install -Dpm 0644 xdg/mimeapps.list %{buildroot}%{_sysconfdir}/xdg/mimeapps.list
 install -Dpm 0644 xdg/kglobalshortcutsrc %{buildroot}%{_sysconfdir}/xdg/kglobalshortcutsrc
 
 %files
@@ -38,10 +40,18 @@ install -Dpm 0644 xdg/kglobalshortcutsrc %{buildroot}%{_sysconfdir}/xdg/kglobals
 %dir %{_datadir}/ro-asd/defaults
 %{_datadir}/ro-asd/defaults/defaults-policy-v1.json
 %config(noreplace) %{_sysconfdir}/xdg/ksmserverrc
-%config(noreplace) %{_sysconfdir}/xdg/kde-mimeapps.list
+%config(noreplace) %{_sysconfdir}/xdg/mimeapps.list
 %config(noreplace) %{_sysconfdir}/xdg/kglobalshortcutsrc
 
 %changelog
+* Fri Dec 18 2026 Project Ro-ASD <contact@roasd.org> - 0.5.0-1
+- Move the defaults from /etc/xdg/kde-mimeapps.list to /etc/xdg/mimeapps.list:
+  [Added Associations] is only valid in the generic file, GLib ignores it in
+  kde-mimeapps.list
+- appstream://, flatpak+https://, .rpm, .flatpakref and .flatpakrepo open in
+  Ro-Store, which replaces Discover and PackageKit; Ark no longer opens .rpm
+  files by default
+
 * Fri Dec 18 2026 Project Ro-ASD <contact@roasd.org> - 0.4.0-1
 - kde-mimeapps.list: audio files (MP3, FLAC, WAV, Ogg Vorbis, Opus, M4A, AAC)
   open in Ro-Music, which replaces Elisa
