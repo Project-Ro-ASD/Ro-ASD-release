@@ -1,5 +1,5 @@
 Name:           ro-asd-defaults
-Version:        0.3.0
+Version:        0.4.0
 Release:        1%{?dist}
 Summary:        Ro-ASD distribution defaults policy contract
 
@@ -16,7 +16,7 @@ files under /etc/xdg; a user's own ~/.config value always takes precedence.
 
 Owned defaults:
 - ksmserverrc: no logout/shutdown confirmation screen (confirmLogout=false).
-- kde-mimeapps.list: images and videos open in Ro-Gallery.
+- kde-mimeapps.list: images and videos open in Ro-Gallery, audio in Ro-Music.
 - kglobalshortcutsrc: the Print key family runs ro-ScreenShot.
 
 %prep
@@ -42,6 +42,10 @@ install -Dpm 0644 xdg/kglobalshortcutsrc %{buildroot}%{_sysconfdir}/xdg/kglobals
 %config(noreplace) %{_sysconfdir}/xdg/kglobalshortcutsrc
 
 %changelog
+* Fri Dec 18 2026 Project Ro-ASD <contact@roasd.org> - 0.4.0-1
+- kde-mimeapps.list: audio files (MP3, FLAC, WAV, Ogg Vorbis, Opus, M4A, AAC)
+  open in Ro-Music, which replaces Elisa
+
 * Wed Dec 16 2026 Project Ro-ASD <contact@roasd.org> - 0.3.0-1
 - Own /etc/xdg/kde-mimeapps.list: open images and videos in Ro-Gallery
 - Own /etc/xdg/kglobalshortcutsrc: Print, Shift+Print and Alt+Print run

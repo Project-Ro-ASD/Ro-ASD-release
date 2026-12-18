@@ -1,7 +1,9 @@
-# Ro-ASD dağıtım varsayılanı (ro-asd-defaults): resim ve video dosyaları Ro-Gallery ile açılır.
+# Ro-ASD dağıtım varsayılanı (ro-asd-defaults): resim ve video dosyaları Ro-Gallery ile,
+# ses dosyaları Ro-Music ile açılır.
 # Kullanıcının ~/.config/mimeapps.list seçimleri her zaman önceliklidir.
 # Türler Ro-Gallery'nin açtığı uzantılardan (ro-gallery-core library.rs) shared-mime-info
-# kanonik adlarıyla yazıldı. KDE ve GLib bu dosyayı XDG_CONFIG_DIRS içinde, Fedora'nın
+# kanonik adlarıyla yazıldı; ses türleri Ro-Music'in çaldığı MP3, FLAC, WAV, Ogg Vorbis, Opus,
+# M4A ve AAC dosyalarının kanonik adlarıdır. KDE ve GLib bu dosyayı XDG_CONFIG_DIRS içinde, Fedora'nın
 # kde-settings kde-mimeapps.list dosyasından önce okur.
 
 [Added Associations]
@@ -36,6 +38,15 @@ video/x-ogm+ogg=ro-gallery.desktop;
 video/dv=ro-gallery.desktop;
 application/mxf=ro-gallery.desktop;
 application/vnd.rn-realmedia=ro-gallery.desktop;
+# Ses
+audio/mpeg=org.roasd.RoMusic.desktop;
+audio/flac=org.roasd.RoMusic.desktop;
+audio/vnd.wave=org.roasd.RoMusic.desktop;
+audio/ogg=org.roasd.RoMusic.desktop;
+audio/x-vorbis+ogg=org.roasd.RoMusic.desktop;
+audio/x-opus+ogg=org.roasd.RoMusic.desktop;
+audio/mp4=org.roasd.RoMusic.desktop;
+audio/aac=org.roasd.RoMusic.desktop;
 
 [Default Applications]
 # Resim
@@ -69,3 +80,12 @@ video/x-ogm+ogg=ro-gallery.desktop;
 video/dv=ro-gallery.desktop;
 application/mxf=ro-gallery.desktop;
 application/vnd.rn-realmedia=ro-gallery.desktop;
+# Ses
+audio/mpeg=org.roasd.RoMusic.desktop;
+audio/flac=org.roasd.RoMusic.desktop;
+audio/vnd.wave=org.roasd.RoMusic.desktop;
+audio/ogg=org.roasd.RoMusic.desktop;
+audio/x-vorbis+ogg=org.roasd.RoMusic.desktop;
+audio/x-opus+ogg=org.roasd.RoMusic.desktop;
+audio/mp4=org.roasd.RoMusic.desktop;
+audio/aac=org.roasd.RoMusic.desktop;
