@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import base64
 import configparser
+import hashlib
 import re
 import sys
 from pathlib import Path
@@ -10,6 +12,12 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSION = ROOT / "packages/ro-asd-repos/VERSION.yaml"
 SPEC = ROOT / "packages/ro-asd-repos/ro-asd-repos.spec"
 REPO = ROOT / "packages/ro-asd-repos/ro-asd.repo"
+FLATHUB = ROOT / "packages/ro-asd-repos/flathub.flatpakrepo"
+
+# Flathub is the second software source after Fedora and Ro-ASD RPMs. The remote
+# is the full (unfiltered) Flathub, verified by Flathub's own signing key.
+FLATHUB_URL = "https://dl.flathub.org/repo/"
+FLATHUB_KEY_SHA256 = "8bdc20abc4e19c0796460beb5bfe0e7aa4138716999e19c6f2dbdd78cc41aeaa"
 
 BETA_MIRRORLIST = "https://packages.ro-asd.org/channels/fedora/$releasever/beta/$basearch.txt"
 STABLE_MIRRORLIST = "https://packages.ro-asd.org/channels/fedora/$releasever/stable/$basearch.txt"
@@ -73,6 +81,25 @@ def main() -> int:
         if spec_value(spec, "BuildArch") != "noarch" or "ExclusiveArch" in spec:
             raise ValueError("spec must be noarch for every architecture")
 
+        if "Recommends:     flatpak\n" not in spec:
+            raise ValueError("flatpak weak dependency missing")
+        if re.search(r"^Requires:\s*flatpak", spec, re.M):
+            raise ValueError("flatpak must stay a weak dependency (Recommends)")
+        if "%{_datadir}/flatpak/remotes.d/flathub.flatpakrepo" not in spec:
+            raise ValueError("Flathub remote is not installed by the spec")
+        flathub = configparser.RawConfigParser(interpolation=None)
+        flathub.optionxform = str
+        flathub.read(FLATHUB, encoding="utf-8")
+        if flathub.sections() != ["Flatpak Repo"]:
+            raise ValueError("flathub.flatpakrepo must have one [Flatpak Repo] section")
+        remote = flathub["Flatpak Repo"]
+        if remote.get("Url") != FLATHUB_URL:
+            raise ValueError("Flathub URL mismatch")
+        if "Filter" in remote:
+            raise ValueError("Flathub remote must not be filtered")
+        if hashlib.sha256(base64.b64decode(remote.get("GPGKey", ""), validate=True)).hexdigest() != FLATHUB_KEY_SHA256:
+            raise ValueError("Flathub signing key mismatch")
+
         parser = configparser.RawConfigParser(interpolation=None)
         parser.read(REPO, encoding="utf-8")
         if set(parser.sections()) != set(EXPECTED):
@@ -114,7 +141,7 @@ def main() -> int:
         print(f"HATA: {error}", file=sys.stderr)
         return 1
 
-    print("OK: ro-asd-repos URLs, defaults and trust policy are pinned")
+    print("OK: ro-asd-repos URLs, defaults, trust policy and Flathub remote are pinned")
     return 0
 
 if __name__ == "__main__":
