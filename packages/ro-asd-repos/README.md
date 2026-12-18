@@ -5,7 +5,7 @@ GPG anahtarını kuracak ayrı `noarch` paket olacaktır. Kanal adları, repo ki
 base URL yapısı, anahtar dosya adları ve snapshot biçimi Ro-Repo V2 yayın
 sözleşmesinde kesinleşmeden spec eklenmeyecektir.
 
-## Kanallar (0.1.8)
+## Kanallar (0.1.9)
 
 | Repo | Varsayılan | Kimler için |
 |---|---|---|
@@ -44,3 +44,19 @@ sonsuza dek bekler ve sistem kilidini tutar; `dnf upgrade` ve depo ayarları da 
 `/usr/share/pki/rpm-gpg` içinde çözümlenen `file:///` anahtarlarını sormadan alır; bunlar imzalı
 `ro-asd-release` paketleriyle gelir. Uzak bir anahtar yine onay ister; imza denetimleri
 değişmez. `scripts/check-repos-version.py` ayarı zorunlu tutar.
+
+## Flathub (0.1.9)
+
+Paket, sistem Flatpak kurulumu için tam (filtresiz) Flathub deposunu hazır getirir:
+`/usr/share/flatpak/remotes.d/flathub.flatpakrepo`. Flatpak bu dosyayı sistem kurulumu ilk
+kullanıldığında kendiliğinden `flathub` adıyla ekler; kullanıcı bir şey yapmaz. `flatpak` zayıf
+bağımlılıktır (`Recommends`): kurulumda gelir, ama kullanıcı `dnf remove flatpak` ile kaldırabilir ve
+bu Ro-ASD depo tanımlarını kaldırmaz. Flatpak yokken dosya yalnızca durur, hiçbir şey yapmaz. Dosya Flathub'ın yayımladığı `flathub.flatpakrepo`'nun aynısıdır;
+`scripts/check-repos-version.py` adresi, filtre olmadığını ve imza anahtarının SHA-256'sını sabitler.
+
+Yazılım kaynaklarının sırası: önce Fedora ve Ro-ASD RPM depoları, sonra Flathub. Flathub,
+Ro-Store'daki ayrı Flathub bölümünün kaynağıdır; RPM depolarının yerini almaz.
+
+Fedora'nın `fedora-flathub-remote` paketi Flathub'ı izin listesiyle filtreler ve üçüncü taraf
+depolar açılmadıkça eklemez. Ro-ASD onu kullanmaz. Paket sonradan kurulsa bile
+`keep_unfiltered=yes` olduğu için var olan `flathub` deposu filtresiz kalır.

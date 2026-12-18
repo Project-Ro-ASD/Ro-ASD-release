@@ -24,6 +24,7 @@ find "${dist_dir}" -maxdepth 1 -type f \
 install -m 0644 "${repo_root}/LICENSE" "${source_dir}/LICENSE"
 install -m 0644 "${repo_root}/README.md" "${source_dir}/README.md"
 install -m 0644 "${repo_root}/packages/ro-asd-repos/ro-asd.repo" "${source_dir}/ro-asd.repo"
+install -m 0644 "${repo_root}/packages/ro-asd-repos/flathub.flatpakrepo" "${source_dir}/flathub.flatpakrepo"
 
 tar --sort=name --mtime='@0' --owner=0 --group=0 --numeric-owner \
   -C "${work_dir}" -czf "${topdir}/SOURCES/${source_name}.tar.gz" "${source_name}"

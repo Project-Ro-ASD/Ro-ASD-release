@@ -1,6 +1,6 @@
 schema_version: 1
 component: ro-asd-repos
-component_version: 0.1.8
+component_version: 0.1.9
 component_release: 1
 fedora_release: 44
 default_channel: beta
