@@ -73,6 +73,7 @@ defaults one domain at a time after ownership and upgrade behavior are tested.
 | --- | --- | --- | --- |
 | 0.2.0 | `/etc/xdg/ksmserverrc` | `[General] confirmLogout=false` | 2026-12-12: no logout/shutdown confirmation screen |
 | 0.3.0 | `/etc/xdg/kde-mimeapps.list` | `[Default Applications]` image/\*, video/\* → `ro-gallery.desktop` | 2026-12-15 (Faz 2): Gwenview/Dragon ship no more; Ro-Gallery opens images and videos |
+| 0.4.0 | `/etc/xdg/kde-mimeapps.list` | `[Default Applications]` audio/\* → `org.roasd.RoMusic.desktop` | 2026-12-18: Elisa ships no more; Ro-Music opens audio files |
 | 0.3.0 | `/etc/xdg/kglobalshortcutsrc` | `[services][org.ro_asd.ro_screenshot.desktop]` Print, Shift+Print, Alt+Print; `CaptureLastRegion=none` | 2026-12-15 (Faz 2): Spectacle ships no more; Print runs ro-ScreenShot. Global Ctrl+Shift+R would steal browser hard-reload |
 
 Session behavior (confirmation, session restore) belongs to `ro-asd-defaults`;
