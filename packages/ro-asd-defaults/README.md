@@ -9,7 +9,7 @@ Varsayılanlar `/etc/xdg` altında sistem geneli KConfig dosyalarıdır,
 
 | Dosya | Anahtar | Değer | Karar |
 | --- | --- | --- | --- |
-| `/etc/xdg/ksmserverrc` | `[General] confirmLogout` | `false` | 2026-12-12: Kapat / Yeniden başlat onay ekranı gösterilmez |
+| `/etc/xdg/ksmserverrc` | `[General] confirmLogout` | `true` | 2026-12-19: Kapat / Yeniden başlat onay ekranı varsayılan açık (12 Aralık'taki `false` geri alındı); Sistem Ayarları > Oturum'dan kapatılabilir |
 
 Yeni varsayılan eklerken: `xdg/` altına dosya, `PAYLOADS.json` (`class: xdg-default`),
 `defaults-policy-v1.json` `owned_defaults` ve spec `%config(noreplace)`.

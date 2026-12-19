@@ -53,9 +53,9 @@
       "path": "/etc/xdg/ksmserverrc",
       "group": "General",
       "key": "confirmLogout",
-      "value": "false",
-      "decided": "2026-12-12",
-      "reason": "Kapatma/yeniden başlatma onay ekranı gösterilmez"
+      "value": "true",
+      "decided": "2026-12-19",
+      "reason": "Kapatma/yeniden başlatma onay ekranı varsayılan açık; Sistem Ayarları > Oturum'dan kapatılabilir"
     },
     {
       "path": "/etc/xdg/mimeapps.list",

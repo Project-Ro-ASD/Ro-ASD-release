@@ -1,5 +1,5 @@
 Name:           ro-asd-defaults
-Version:        0.5.0
+Version:        0.5.1
 Release:        1%{?dist}
 Summary:        Ro-ASD distribution defaults policy contract
 
@@ -15,7 +15,7 @@ and the non-visual desktop defaults it owns. Defaults are system-wide KConfig
 files under /etc/xdg; a user's own ~/.config value always takes precedence.
 
 Owned defaults:
-- ksmserverrc: no logout/shutdown confirmation screen (confirmLogout=false).
+- ksmserverrc: logout/shutdown confirmation screen on by default (confirmLogout=true).
 - mimeapps.list: images and videos open in Ro-Gallery, audio in Ro-Music;
   appstream://, flatpak+https://, .rpm, .flatpakref and .flatpakrepo open in
   Ro-Store.
@@ -44,6 +44,10 @@ install -Dpm 0644 xdg/kglobalshortcutsrc %{buildroot}%{_sysconfdir}/xdg/kglobals
 %config(noreplace) %{_sysconfdir}/xdg/kglobalshortcutsrc
 
 %changelog
+* Sat Dec 19 2026 Project Ro-ASD <contact@roasd.org> - 0.5.1-1
+- ksmserverrc: show the logout/shutdown confirmation screen by default again
+  (confirmLogout=true); users can turn it off in System Settings > Session
+
 * Fri Dec 18 2026 Project Ro-ASD <contact@roasd.org> - 0.5.0-1
 - Move the defaults from /etc/xdg/kde-mimeapps.list to /etc/xdg/mimeapps.list:
   [Added Associations] is only valid in the generic file, GLib ignores it in

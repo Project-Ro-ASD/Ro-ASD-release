@@ -1,7 +1,7 @@
 # Ro-ASD dağıtım varsayılanı (ro-asd-defaults). Kullanıcının ~/.config/ksmserverrc
-# değeri her zaman önceliklidir; Sistem Ayarları > Oturum'dan geri açılabilir.
+# değeri her zaman önceliklidir; Sistem Ayarları > Oturum'dan değiştirilebilir.
 
 [General]
-# Kapat / Yeniden başlat / Oturumu kapat seçildiğinde onay ve 10 saniyelik geri sayım
-# ekranı gösterilmez; işlem hemen başlar.
-confirmLogout=false
+# Kapat / Yeniden başlat / Oturumu kapat seçildiğinde onay ve geri sayım ekranı gösterilir
+# (2026-12-19 kararı). Kullanıcı Sistem Ayarları > Oturum > Masaüstü Oturumu'ndan kapatabilir.
+confirmLogout=true
