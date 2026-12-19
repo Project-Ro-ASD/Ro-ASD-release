@@ -76,6 +76,7 @@ defaults one domain at a time after ownership and upgrade behavior are tested.
 | 0.4.0 | `/etc/xdg/kde-mimeapps.list` | `[Default Applications]` audio/\* → `org.roasd.RoMusic.desktop` | 2026-12-18: Elisa ships no more; Ro-Music opens audio files |
 | 0.5.0 | `/etc/xdg/mimeapps.list` | Replaces `/etc/xdg/kde-mimeapps.list` with the same image/video/audio rows; `x-scheme-handler/appstream`, `x-scheme-handler/flatpak+https`, `application/x-rpm`, `application/vnd.flatpak.ref`, `application/vnd.flatpak.repo` → `org.projectro.RoStore.desktop` | 2026-12-16/18: Discover and PackageKit ship no more; Ro-Store takes over (Ark also claims `application/x-rpm`). Exact list in `defaults-policy-v1.json` `default_applications` |
 | 0.3.0 | `/etc/xdg/kglobalshortcutsrc` | `[services][org.ro_asd.ro_screenshot.desktop]` Print, Shift+Print, Alt+Print; `CaptureLastRegion=none` | 2026-12-15 (Faz 2): Spectacle ships no more; Print runs ro-ScreenShot. Global Ctrl+Shift+R would steal browser hard-reload |
+| 0.5.1 | `/etc/xdg/ksmserverrc` | `[General] confirmLogout=true` | 2026-12-19: confirmation screen on by default again; can be turned off in System Settings > Session |
 
 Session behavior (confirmation, session restore) belongs to `ro-asd-defaults`;
 the look of the logout screen stays with `ro-theme` (Ro-Theme-Docs
