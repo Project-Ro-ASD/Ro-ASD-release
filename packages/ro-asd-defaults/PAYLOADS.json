@@ -20,6 +20,21 @@
       "path": "/etc/xdg/kglobalshortcutsrc",
       "class": "xdg-default",
       "source": "xdg/kglobalshortcutsrc"
+    },
+    {
+      "path": "/usr/lib64/firefox/browser/defaults/preferences/00-ro-asd-defaults.js",
+      "class": "firefox-default",
+      "source": "firefox/00-ro-asd-defaults.js"
+    },
+    {
+      "path": "/usr/share/ro-asd/firefox/bookmarks.html",
+      "class": "firefox-default",
+      "source": "firefox/bookmarks.html"
+    },
+    {
+      "path": "/usr/lib64/firefox/distribution/extensions",
+      "class": "firefox-langpacks",
+      "source": "firefox/langpacks.txt"
     }
   ]
 }

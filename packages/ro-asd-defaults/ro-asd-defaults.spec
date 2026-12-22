@@ -1,5 +1,10 @@
+# noarch pakette %%{_libdir} /usr/lib olabilir; Fedora'nın 64 bit Firefox'u /usr/lib64 altındadır.
+%global firefox_dir /usr/lib64/firefox
+%global firefox_prefs %{firefox_dir}/browser/defaults/preferences
+%global firefox_ext %{firefox_dir}/distribution/extensions
+
 Name:           ro-asd-defaults
-Version:        0.5.1
+Version:        0.6.0
 Release:        1%{?dist}
 Summary:        Ro-ASD distribution defaults policy contract
 
@@ -20,6 +25,8 @@ Owned defaults:
   appstream://, flatpak+https://, .rpm, .flatpakref and .flatpakrepo open in
   Ro-Store.
 - kglobalshortcutsrc: the Print key family runs ro-ScreenShot.
+- Firefox: its own home page and new tab, no Fedora tile, a single Ro-ASD
+  bookmark in new profiles, language taken from the system.
 
 %prep
 %autosetup
@@ -32,6 +39,16 @@ install -Dpm 0644 defaults-policy-v1.json \
 install -Dpm 0644 xdg/ksmserverrc %{buildroot}%{_sysconfdir}/xdg/ksmserverrc
 install -Dpm 0644 xdg/mimeapps.list %{buildroot}%{_sysconfdir}/xdg/mimeapps.list
 install -Dpm 0644 xdg/kglobalshortcutsrc %{buildroot}%{_sysconfdir}/xdg/kglobalshortcutsrc
+install -Dpm 0644 firefox/00-ro-asd-defaults.js %{buildroot}%{firefox_prefs}/00-ro-asd-defaults.js
+install -Dpm 0644 firefox/bookmarks.html %{buildroot}%{_datadir}/ro-asd/firefox/bookmarks.html
+# Firefox yeni profilde yalnız sistem dilinin paketini kurar. Boş locale-en-US,
+# İngilizce sistemde en-CA ya da en-GB paketinin seçilmesini önler.
+install -d %{buildroot}%{firefox_ext}/locale-en-US
+while read -r lang; do
+  pack="langpack-${lang}@firefox.mozilla.org.xpi"
+  install -d "%{buildroot}%{firefox_ext}/locale-${lang}"
+  ln -s "%{firefox_dir}/langpacks/${pack}" "%{buildroot}%{firefox_ext}/locale-${lang}/${pack}"
+done < firefox/langpacks.txt
 
 %files
 %license LICENSE
@@ -42,8 +59,26 @@ install -Dpm 0644 xdg/kglobalshortcutsrc %{buildroot}%{_sysconfdir}/xdg/kglobals
 %config(noreplace) %{_sysconfdir}/xdg/ksmserverrc
 %config(noreplace) %{_sysconfdir}/xdg/mimeapps.list
 %config(noreplace) %{_sysconfdir}/xdg/kglobalshortcutsrc
+%dir %{_datadir}/ro-asd/firefox
+%{_datadir}/ro-asd/firefox/bookmarks.html
+%dir %{firefox_dir}
+%dir %{firefox_dir}/browser
+%dir %{firefox_dir}/browser/defaults
+%dir %{firefox_prefs}
+%{firefox_prefs}/00-ro-asd-defaults.js
+%dir %{firefox_dir}/distribution
+%{firefox_ext}
 
 %changelog
+* Tue Dec 22 2026 Project Ro-ASD <contact@roasd.org> - 0.6.0-1
+- Firefox: use its own home page and new tab instead of start.fedoraproject.org
+  and drop the pinned Fedora tile
+- Firefox: new profiles start with a single Ro-ASD bookmark instead of the
+  Fedora bookmarks built into Firefox; existing profiles keep their bookmarks
+- Firefox: new profiles install the language pack of the system language on
+  first start instead of opening in English and asking; Fedora's launcher links
+  it where Firefox 162 does not look
+
 * Sat Dec 19 2026 Project Ro-ASD <contact@roasd.org> - 0.5.1-1
 - ksmserverrc: show the logout/shutdown confirmation screen by default again
   (confirmLogout=true); users can turn it off in System Settings > Session

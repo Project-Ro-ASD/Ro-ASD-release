@@ -88,6 +88,54 @@
       "value": "Print",
       "decided": "2026-12-15",
       "reason": "Faz 2: Spectacle yüklü gelmez; Print tuşu ro-ScreenShot'a bağlanır (Shift/Alt+Print da). CaptureLastRegion=none: Ctrl+Shift+R genel kısayol olarak uygulamalarla çakışır"
+    },
+    {
+      "path": "/usr/lib64/firefox/browser/defaults/preferences/00-ro-asd-defaults.js",
+      "group": "firefox",
+      "key": "browser.startup.homepage",
+      "value": "about:home",
+      "decided": "2026-12-22",
+      "reason": "Fedora'nın start.fedoraproject.org sayfası yerine Firefox'un kendi ana sayfası"
+    },
+    {
+      "path": "/usr/lib64/firefox/browser/defaults/preferences/00-ro-asd-defaults.js",
+      "group": "firefox",
+      "key": "browser.newtabpage.pinned",
+      "value": "[]",
+      "decided": "2026-12-22",
+      "reason": "Yeni sekmede sabitlenmiş Fedora kutusu yok"
+    },
+    {
+      "path": "/usr/lib64/firefox/browser/defaults/preferences/00-ro-asd-defaults.js",
+      "group": "firefox",
+      "key": "intl.locale.requested",
+      "value": "",
+      "decided": "2026-12-22",
+      "reason": "Dil sistemden alınır"
+    },
+    {
+      "path": "/usr/lib64/firefox/distribution/extensions",
+      "group": "firefox",
+      "key": "locale-<dil>",
+      "value": "/usr/lib64/firefox/langpacks/langpack-<dil>@firefox.mozilla.org.xpi",
+      "decided": "2026-12-22",
+      "reason": "Fedora başlatıcısı dil paketini Firefox 162'nin bakmadığı dizine bağlıyor; Firefox ilk açılışta sistem dilinin paketini buradan kurar, İngilizce açılıp dil sormaz"
+    },
+    {
+      "path": "/usr/lib64/firefox/browser/defaults/preferences/00-ro-asd-defaults.js",
+      "group": "firefox",
+      "key": "browser.bookmarks.file",
+      "value": "/usr/share/ro-asd/firefox/bookmarks.html",
+      "decided": "2026-12-22",
+      "reason": "Fedora yer imleri Firefox'un içine derlenmiş; yeni profil bunların yerine Ro-ASD dosyasını içe aktarır"
+    },
+    {
+      "path": "/usr/share/ro-asd/firefox/bookmarks.html",
+      "group": "firefox",
+      "key": "bookmarks",
+      "value": "https://github.com/Project-Ro-ASD",
+      "decided": "2026-12-22",
+      "reason": "Yeni profilde tek yer imi; ro-asd.org yayında olmadığından proje sayfası"
     }
   ],
   "default_applications": {
