@@ -77,6 +77,7 @@ defaults one domain at a time after ownership and upgrade behavior are tested.
 | 0.5.0 | `/etc/xdg/mimeapps.list` | Replaces `/etc/xdg/kde-mimeapps.list` with the same image/video/audio rows; `x-scheme-handler/appstream`, `x-scheme-handler/flatpak+https`, `application/x-rpm`, `application/vnd.flatpak.ref`, `application/vnd.flatpak.repo` → `org.projectro.RoStore.desktop` | 2026-12-16/18: Discover and PackageKit ship no more; Ro-Store takes over (Ark also claims `application/x-rpm`). Exact list in `defaults-policy-v1.json` `default_applications` |
 | 0.3.0 | `/etc/xdg/kglobalshortcutsrc` | `[services][org.ro_asd.ro_screenshot.desktop]` Print, Shift+Print, Alt+Print; `CaptureLastRegion=none` | 2026-12-15 (Faz 2): Spectacle ships no more; Print runs ro-ScreenShot. Global Ctrl+Shift+R would steal browser hard-reload |
 | 0.5.1 | `/etc/xdg/ksmserverrc` | `[General] confirmLogout=true` | 2026-12-19: confirmation screen on by default again; can be turned off in System Settings > Session |
+| 0.6.0 | `/usr/lib64/firefox/browser/defaults/preferences/00-ro-asd-defaults.js`, `/usr/lib64/firefox/distribution/extensions/`, `/usr/share/ro-asd/firefox/bookmarks.html` | Home page `about:home`, no pinned tile, language from the system, one Ro-ASD bookmark in new profiles | 2026-12-22: Fedora's start page, tile and bookmarks removed; plain defaults, no enterprise policy |
 
 Session behavior (confirmation, session restore) belongs to `ro-asd-defaults`;
 the look of the logout screen stays with `ro-theme` (Ro-Theme-Docs
@@ -100,3 +101,20 @@ Global shortcuts use the `[services]` group of `kglobalshortcutsrc`.
 kglobalacceld loads these groups before the desktop files under
 `/usr/share/kglobalaccel/`, so ro-ScreenShot keeps Print even if Spectacle is
 installed later.
+
+Firefox belongs here because Fedora's package, not a Ro-ASD one, ships it;
+`ro-theme` keeps only its colours. Fedora's `firefox-redhat-default-prefs.js`
+is not replaced: Firefox reads every file in the
+directory in reverse alphabetical order and the last one wins, hence the `00-`
+prefix.
+Fedora's bookmarks are compiled into Firefox, so replacing the
+`fedora-bookmarks` package would change nothing; `browser.bookmarks.file` makes
+a new profile import the Ro-ASD file instead. Existing profiles keep their
+bookmarks.
+
+Fedora's launcher links the language pack into `~/.config/mozilla/extensions`,
+but Firefox 162 looks in `~/.mozilla/extensions`, so a new profile opened in
+English and asked to switch. `distribution/extensions/locale-<language>` holds
+links to the packs of `firefox-langpacks` (list: `firefox/langpacks.txt`);
+Firefox installs only the one matching the system language. The empty
+`locale-en-US` keeps an English system from picking `en-CA` or `en-GB`.

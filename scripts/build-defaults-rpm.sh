@@ -26,6 +26,7 @@ install -m 0644 "${repo_root}/README.md" "${source_dir}/README.md"
 install -m 0644 "${repo_root}/docs/DEFAULTS-OWNERSHIP-V1.md" "${source_dir}/DEFAULTS-OWNERSHIP-V1.md"
 install -m 0644 "${pkg_dir}/defaults-policy-v1.json" "${source_dir}/defaults-policy-v1.json"
 cp -a "${pkg_dir}/xdg" "${source_dir}/xdg"
+cp -a "${pkg_dir}/firefox" "${source_dir}/firefox"
 
 tar --sort=name --mtime='@0' --owner=0 --group=0 --numeric-owner \
   -C "${work_dir}" -czf "${topdir}/SOURCES/${source_name}.tar.gz" "${source_name}"

@@ -79,6 +79,41 @@ def check_default_applications(policy: dict) -> None:
                 raise ValueError(f"{source.name}: {mime} kaldırılan uygulamaya bağlı")
 
 
+FIREFOX_PREFS = "/usr/lib64/firefox/browser/defaults/preferences/00-ro-asd-defaults.js"
+
+
+def check_firefox_defaults(policy: dict, payloads: dict) -> None:
+    """Firefox tercihleri politikayla aynı, kilitsiz ve Fedora bağlantısız olmalı."""
+    sources = {
+        item["path"]: (PKG / item["source"]).read_text(encoding="utf-8")
+        for item in payloads["payloads"] if item["class"] == "firefox-default"
+    }
+    text = sources[FIREFOX_PREFS]
+    code = [line for line in text.splitlines() if line.strip() and not line.startswith("//")]
+    prefs = {}
+    for line in code:
+        # Yalnız pref(): lockPref/user_pref kullanıcının seçimini ezer.
+        match = re.fullmatch(r'pref\("([^"]+)", ("[^"]*")\);', line)
+        if not match or match.group(1) in prefs:
+            raise ValueError(f"firefox tercihi bozuk, kilitli ya da yinelenen: {line}")
+        prefs[match.group(1)] = json.loads(match.group(2))
+    expected = {e["key"]: e["value"] for e in policy["owned_defaults"] if e["path"] == FIREFOX_PREFS}
+    if prefs != expected:
+        raise ValueError(f"firefox tercihleri politikayla uyuşmuyor: {sorted(set(prefs.items()) ^ set(expected.items()))}")
+    if Path(FIREFOX_PREFS).name >= "firefox-redhat-default-prefs.js":
+        raise ValueError("firefox tercih dosyası Fedora'nınkinden önce sıralanmalı (son okunan kazanır)")
+    langs = (PKG / "firefox/langpacks.txt").read_text(encoding="utf-8").split()
+    if "tr" not in langs or "en-US" in langs or langs != sorted(set(langs)):
+        raise ValueError("firefox/langpacks.txt sıralı ve tekil olmalı, tr içermeli, en-US içermemeli")
+    bookmarks = prefs["browser.bookmarks.file"]
+    if bookmarks not in sources:
+        raise ValueError(f"firefox yer imi dosyası pakette yok: {bookmarks}")
+    links = re.findall(r'HREF="([^"]*)"', sources[bookmarks])
+    owned = [e["value"] for e in policy["owned_defaults"] if e["path"] == bookmarks]
+    if links != owned:
+        raise ValueError(f"firefox yer imleri politikayla uyuşmuyor: {links}")
+
+
 def main() -> int:
     try:
         version = load_version(VERSION)
@@ -147,6 +182,7 @@ def main() -> int:
             if entry["path"] not in seen:
                 raise ValueError(f"owned_defaults path is not a payload: {entry['path']}")
         check_default_applications(policy)
+        check_firefox_defaults(policy, payloads)
     except (OSError, KeyError, ValueError, json.JSONDecodeError) as error:
         print(f"HATA: {error}", file=sys.stderr)
         return 1
